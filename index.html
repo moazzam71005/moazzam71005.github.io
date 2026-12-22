@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moazzam Imran, AI researcher and software engineer</title>
+<meta name="description" content="I build deep learning and agentic AI systems that can explain themselves. Try the CineScout demo, read my IEEE FIT 2026 paper, and see what I'm working on.">
+<link rel="canonical" href="https://moazzam71005.github.io/">
+<meta name="theme-color" content="#15171b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moazzam Imran">
+<meta property="og:description" content="I build AI that can explain itself. Software Engineering at NUST, research at TUKL Deep Learning Lab.">
+<meta property="og:url" content="https://moazzam71005.github.io/">
+<meta property="og:image" content="https://moazzam71005.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-black.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Muhammad Moazzam Imran","url":"https://moazzam71005.github.io/","jobTitle":"AI researcher and software engineer","affiliation":{"@type":"CollegeOrUniversity","name":"National University of Sciences and Technology (NUST), Islamabad"},"sameAs":["https://github.com/moazzam71005","https://linkedin.com/in/m-moazzam-imran-4a3a20293"]}
+</script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav wrap">
+  <a class="nav-name" href="#top">Muhammad Moazzam Imran</a>
+  <nav aria-label="Main">
+    <a href="#cinescout">CineScout</a>
+    <a href="#paper">Paper</a>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero wrap" id="top">
+  <div class="hero-text">
+    <h1><span class="line"><span>Moazzam</span></span> <span class="line"><span>Imran</span></span></h1>
+    <p class="lead">I build deep learning and agentic AI systems that can explain themselves.</p>
+    <p class="role"><span class="sr">Software engineer, AI researcher and agent builder.</span><span aria-hidden="true" id="role">Software engineer</span></p>
+    <div class="actions">
+      <a class="btn btn-main" href="#cinescout">Try the CineScout demo</a>
+      <a class="btn" href="mailto:m.moazzamimran@gmail.com">Email me</a>
+    </div>
+  </div>
+  <div class="portrait">
+    <canvas id="dots" aria-hidden="true"></canvas>
+    <img src="assets/portrait.webp" width="900" height="1075" alt="Comic-style portrait of Moazzam in a suit and tie">
+  </div>
+</section>
+
+<section class="light" id="cinescout">
+  <div class="wrap">
+    <div class="head">
+      <h2>Can you beat CineScout?</h2>
+      <p>Heart MRI at 3 tesla can come out with dark bands. Scanner staff take 13 test images at different frequencies and pick the one where the heart muscle is clean. CineScout, my final-year project, makes that pick and explains it. Your turn first.</p>
+    </div>
+
+    <div class="demo">
+      <div class="screen">
+        <canvas id="scan" width="480" height="480" role="img" aria-label="Simulated heart scan with dark bands that move as you change the image"></canvas>
+        <p class="screen-tag"><b id="scan-no">Image 1</b> <span>of 13</span></p>
+      </div>
+      <div class="controls">
+        <h3 id="demo-title">Find the image with the cleanest ring</h3>
+        <p id="demo-text">The grey ring is the heart muscle. Slide until no dark band crosses it.</p>
+        <label class="sr" for="offset">Test image, 1 to 13</label>
+        <div class="slider">
+          <div class="bars" id="bars" aria-hidden="true"></div>
+          <input id="offset" type="range" min="1" max="13" value="1" step="1">
+          <div class="ends" aria-hidden="true"><span>1</span><span>13</span></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-main" id="check" type="button">Check my pick</button>
+          <button class="btn" id="again" type="button">Load a new scan</button>
+        </div>
+        <p class="result" id="result" role="status"></p>
+        <p class="note">This scan is simulated in your browser, so no patient data is used. It scores how even the ring is, which is the first step CineScout takes on real scans.</p>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div>
+        <p class="big">48%</p>
+        <p>of the time it picks the expert's exact image, measured on the same 25 cases we used to develop it. Always choosing image 8 gets 28%.</p>
+      </div>
+      <div>
+        <p class="big">84%</p>
+        <p>land within one image of the expert. Always choosing image 8 does equally well here, so this is what we're working to improve.</p>
+      </div>
+      <div class="facts-text">
+        <p>When its measurements disagree, a language model makes the call. It sees numbers only, never the images, and any sentence that doesn't match the measurements is removed.</p>
+        <p>Built with Mohammad Taimoor Asad and Muhammad Hassan Jawad. It is a research prototype, not for clinical use.</p>
+        <a class="link" href="https://github.com/moazzam71005/cinescout">See the CineScout code</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="paper">
+  <div class="wrap">
+    <div class="head">
+      <h2>A skin cancer model that shows its reasons</h2>
+      <p>Dermatologists judge a mole by asymmetry, border, colour and diameter. We trained a model to score those same four things on its way to a diagnosis. Accepted at IEEE FIT 2026, with me as first author.</p>
+    </div>
+    <div class="case">
+      <figure>
+        <div class="wipe" id="wipe">
+          <img src="assets/lesion.webp" width="705" height="522" alt="Close-up photograph of a dark, irregular skin lesion" loading="lazy">
+          <img class="over" src="assets/lesion-mask.webp" width="705" height="522" alt="The same lesion with the area found by the model shaded green" loading="lazy">
+          <span class="wipe-line" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Reveal the area the model outlined">
+        </div>
+        <figcaption>Drag to compare the photo with the area SAM 2 outlined. Image from the HAM10000 dataset (CC BY-NC 4.0), shown as in our paper.</figcaption>
+      </figure>
+      <div>
+        <h3>What the model said about this one</h3>
+        <div class="scores" id="scores">
+          <button type="button" aria-pressed="false" style="--v:.66" data-t="Asymmetry: 0.66. How different the two halves are. The model's scores follow the measured ones with a correlation of 0.45, the hardest of the four."><span>Asymmetry</span><i></i><b>0.66</b></button>
+          <button type="button" aria-pressed="false" style="--v:.38" data-t="Border: 0.38. How ragged the edge is. The model's scores follow the measured ones with a correlation of 0.60."><span>Border</span><i></i><b>0.38</b></button>
+          <button type="button" aria-pressed="false" style="--v:.74" data-t="Colour: 0.74. How much the colour varies. Correlation 0.50. Switching this score off did not lower the melanoma probability as expected, and the paper says so."><span>Colour</span><i></i><b>0.74</b></button>
+          <button type="button" aria-pressed="false" style="--v:.92" data-t="Diameter: 0.92. How large the lesion is. The best match of the four, with a correlation of 0.64."><span>Diameter</span><i></i><b>0.92</b></button>
+        </div>
+        <p class="score-text" id="score-text" role="status">Select a score to see what it means and how far to trust it.</p>
+        <dl class="stats">
+          <div><dt>Macro AUC, 7 lesion types</dt><dd>0.980</dd></div>
+          <div><dt>Accuracy</dt><dd>87.6%</dd></div>
+          <div><dt>Images</dt><dd>10,015</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn btn-main" href="https://github.com/moazzam71005/Clinically_Explainable_Skin_Lesion_Classification_Using_SAM2_HAM10000/blob/main/paper.pdf">Read the paper</a>
+          <a class="btn" href="https://github.com/moazzam71005/Clinically_Explainable_Skin_Lesion_Classification_Using_SAM2_HAM10000">See the code</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="projects">
+  <div class="wrap">
+    <h2>More projects</h2>
+    <ul class="rows">
+      <li><img src="assets/art-3.svg" width="88" height="88" alt=""><div><h3>Chest X-ray reports</h3><p>An LLM agent that gathers evidence from the X-ray, looks up radiology guidelines, then writes the report. Adapts the ADRE framework by Masood et al. from EEG. TUKL Deep Learning Lab.</p></div><p class="res">BERTScore F1 0.91</p></li>
+      <li><img src="assets/art-4.svg" width="88" height="88" alt=""><div><h3>Early Alzheimer's detection</h3><p>Combines brain MRI with clinical notes to tell three stages apart, and maps where the model looked. Paper in preparation. TUKL Deep Learning Lab.</p></div><p class="res">96% accuracy on benchmark data</p></li>
+      <li><img src="assets/art-5.svg" width="88" height="88" alt=""><div><h3>DermSight</h3><p>Skin lesion screening designed to run on the device itself.</p></div><p class="res">Grade 1 finalist, Alibaba Cloud AI Hackathon Pakistan</p></li>
+      <li><img src="assets/art-6.svg" width="88" height="88" alt=""><div><h3>ISIC 2024 challenge</h3><p>A Kaggle ensemble of vision transformers and boosted trees, built to find rare malignant lesions. Murabbi Lab.</p></div><p class="res">40,000+ images</p></li>
+    </ul>
+    <div class="soft">
+      <h3>Software</h3>
+      <ul>
+        <li><a href="https://github.com/moazzam71005/Infectious-Disease-Spread-Simulator">Disease spread simulator</a><span>Flask, NetworkX, D3.js</span></li>
+        <li><a href="https://github.com/moazzam71005/HostelManagementSystem">NUST hostel management</a><span>Next.js, Node.js, Supabase</span></li>
+        <li><a href="https://github.com/moazzam71005/SwiftNews-v2.0-ReactNative">Swift News app</a><span>React Native, TypeScript</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <p class="lead">I'm in my final year of Software Engineering at NUST in Islamabad, and I do research at the TUKL Deep Learning Lab.</p>
+      <p>I care about models that people can question. A correct answer is more useful when you can see where it came from, and that idea runs through everything on this page.</p>
+      <p>I work mostly in PyTorch, with vision transformers, segmentation models and LLM agents. I also build the software around them, usually with FastAPI and React.</p>
+      <p>Away from the screen it's football, swimming, gaming and food.</p>
+    </div>
+    <div>
+      <h3>Timeline</h3>
+      <ol class="time">
+        <li><b>2026</b><span>Paper accepted at IEEE FIT 2026. Started CineScout at TUKL.</span></li>
+        <li><b>2025</b><span>Joined TUKL Deep Learning Lab, one of 8 interns picked from more than 150 applicants.</span></li>
+        <li><b>2024</b><span>Machine learning intern at Murabbi Lab. Awarded the fully funded BEEF merit scholarship.</span></li>
+        <li><b>2023</b><span>Started at NUST with the highest engineering entrance score in Balochistan. One of 60 students chosen for the International MIND Summer School.</span></li>
+      </ol>
+      <h3>Community</h3>
+      <p>Core team at Google Developer Student Club NUST, press secretary at HackClub NUST, and team lead at the ACM NUST chapter.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Working on medical imaging or AI agents? Let's talk.</h2>
+    <p class="lead">I'm looking for research internships and graduate positions. I graduate in May 2027.</p>
+    <div class="mail">
+      <a href="mailto:m.moazzamimran@gmail.com">m.moazzamimran@gmail.com</a>
+      <button class="btn" id="copy" type="button">Copy address</button>
+    </div>
+    <p class="social"><a href="https://linkedin.com/in/m-moazzam-imran-4a3a20293">LinkedIn</a><a href="https://github.com/moazzam71005">GitHub</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>Made by Moazzam Imran in Islamabad. No cookies, no tracking.</p>
+  <a href="#top">Back to top</a>
+</footer>
+</body>
+</html>
