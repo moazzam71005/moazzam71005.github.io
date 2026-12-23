@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try a simulated CineScout scan, Moazzam Imran</title>
+<meta name="description" content="Pick the heart image with the fewest dark bands, then compare your pick with the measurement.">
+<link rel="canonical" href="https://moazzam71005.github.io/cinescout.html">
+<meta name="theme-color" content="#f3f4f6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Try a simulated CineScout scan, Moazzam Imran">
+<meta property="og:description" content="Pick the heart image with the fewest dark bands, then compare your pick with the measurement.">
+<meta property="og:url" content="https://moazzam71005.github.io/cinescout.html">
+<meta property="og:image" content="https://moazzam71005.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="nav-name" href="index.html">Moazzam Imran</a><nav aria-label="Main"><a href="index.html#projects">Back to projects</a></nav></div></header>
+<main class="wrap demo-page">
+  <h1>Find the clean heart</h1>
+  <p class="lead intro">At 3 tesla, heart MRI can come out with dark bands. Scanner staff take a series of test images and pick the one where the heart muscle is clean. CineScout makes that pick automatically. Try it yourself first.</p>
+  <div class="demo">
+    <div class="screen">
+      <canvas id="scan" width="480" height="480" role="img" aria-label="Simulated heart scan with dark bands that move as you change the image"></canvas>
+      <p class="screen-tag"><b id="scan-no">Image 1</b> <span>of 13</span></p>
+    </div>
+    <div class="controls">
+      <h2>Find the image with the cleanest ring</h2>
+      <p>The grey ring is the heart muscle. Slide until no dark band crosses it.</p>
+      <label class="sr" for="offset">Test image, 1 to 13</label>
+      <div class="slider"><div class="bars" id="bars" aria-hidden="true"></div>
+        <input id="offset" type="range" min="1" max="13" value="1" step="1">
+        <div class="ends" aria-hidden="true"><span>1</span><span>13</span></div></div>
+      <div class="actions"><button class="btn btn-main" id="check" type="button">Check my pick</button><button class="btn" id="again" type="button">Load a new scan</button></div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">This scan is simulated in your browser, so no patient data is used. It scores how even the ring is, which is the first step CineScout takes on real scans.</p>
+    </div>
+  </div>
+  <p class="after">CineScout is a research prototype, not for clinical use. <a href="https://github.com/moazzam71005/cinescout">See the code</a> or <a href="index.html#projects">go back to all projects</a>.</p>
+</main>
+</body>
+</html>
