@@ -3,7 +3,7 @@
 // By hand: put the picture in this folder and copy an entry below.
 // "date" can be 2026-12-14, 2026-12 or just 2026.
 window.PHOTOS = [
-  {"file": "fit-2026-talk.jpg", "date": "2026-12", "caption": "Presenting my first conference paper at IEEE FIT 2026, COMSATS University Islamabad", "w": 1174, "h": 1443},
+  {"file": "fit-2026-talk.jpg", "date": "2026-12", "caption": "First author, first paper, first presenter..what an experience! IEEE FIT 2026, COMSATS University Islamabad", "w": 1174, "h": 1443},
   {"file": "fit-2026-banner.jpg", "date": "2026-12", "caption": "Most interesting track?? at IEEE FIT 2026", "w": 1174, "h": 1568},
   {"file": "fit-2026-hall.jpg", "date": "2026-12", "caption": "at the 23rd Frontiers of Information Technology conference", "w": 1044, "h": 784},
   {"file": "indus-ai-week.jpg", "date": "2026-02", "caption": "Applied AI on AWS training at Indus AI Week, nominated by NUST", "w": 1044, "h": 784},
