@@ -8,7 +8,7 @@ window.PHOTOS = [
   {"file": "fit-2026-hall.jpg", "date": "2026-12", "caption": "at the 23rd Frontiers of Information Technology conference", "w": 1044, "h": 784},
   {"file": "indus-ai-week.jpg", "date": "2026-02", "caption": "Applied AI on AWS training at Indus AI Week, nominated by NUST", "w": 1044, "h": 784},
   {"file": "hustle-hour-podium.jpg", "date": "2025", "caption": "Hosting is fun..", "w": 1047, "h": 1568},
-  {"file": "fit-2026-colleague.jpg", "date": "2026-12", "caption": "With a colleague at IEEE FIT 2026, Islamabad", "w": 1173, "h": 1564},
+  {"file": "fit-2026-colleague.jpg", "date": "2026-12", "caption": "With Ammer (friend, co-author) at IEEE FIT 2026", "w": 1173, "h": 1564},
   {"file": "indus-ai-week-sign.jpg", "date": "2026-02", "caption": "At Indus AI Week 2026", "w": 1172, "h": 1044},
   {"file": "hustle-hour-team.jpg", "date": "2025", "caption": "The Hustle Hour team and guests after the event", "w": 1042, "h": 782},
   {"file": "hustle-hour-panel.jpg", "date": "2025", "caption": "Founders (Vector inc, Markaz, EcoBricks, SearchO'Pal) on the panel at The Hustle Hour", "w": 1169, "h": 782},
