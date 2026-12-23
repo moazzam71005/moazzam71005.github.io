@@ -46,6 +46,10 @@
       <span>or drop them here. They are made web-sized, and location details are removed.</span>
     </label>
     <form id="drafts-form" hidden>
+      <div id="together" class="together" hidden>
+        <label class="tick"><input type="checkbox" id="as-album"> These belong together, like one trip or one hobby</label>
+        <div id="album-box" hidden></div>
+      </div>
       <ul id="drafts" class="cards"></ul>
       <button class="btn btn-main" id="publish" type="submit">Publish</button>
     </form>
@@ -56,6 +60,7 @@
   <section id="existing" hidden>
     <h2>On your site now</h2>
     <ul id="photos" class="cards"></ul>
+    <datalist id="albums"></datalist>
   </section>
 </main>
 </body>

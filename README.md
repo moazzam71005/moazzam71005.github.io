@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript with no build step. Edit a file, push, and GitHub
 
 Open https://moazzam71005.github.io/add on a phone or computer, choose photos, write a caption and date, and publish. The same page edits and removes photos.
 
-Pick "Work" for the Gallery or "Just for fun" for the Unsupervised section, where you can also write your thoughts. That section shows up once it has a photo. To rename it, change its heading in `index.html`.
+Pick "Work" for the Gallery or "Just for fun" for the Unsupervised section, where you can also write your thoughts. Choose several photos and tick "These belong together" to make an album; photos with the same album name are shown together. The section shows up once it has a photo. To rename it, change its heading in `index.html`.
 
 The first time on each device it asks for a GitHub key (a fine-grained token). Limit it to this repository, with Contents set to Read and write. The key stays in that browser and is never part of this repository.
 

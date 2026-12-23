@@ -74,7 +74,7 @@ const press = (group, on) => group.forEach((b) => b.setAttribute("aria-pressed",
   const label = (n) => {
     at = n;
     const p = photos[n], img = stage.children[n].firstChild, chip = $$("button", time)[n];
-    $("#v-cap").textContent = p.caption; $("#v-more").textContent = (p.kind === "fun" && p.thoughts) || ""; $("#v-cap").closest("p").scrollTop = 0; $("#v-date").textContent = nice(p.date); $("#v-count").textContent = `${n + 1} of ${photos.length}`;
+    $("#v-cap").textContent = p.caption; $("#v-more").textContent = (p.kind === "fun" && p.thoughts) || ""; $("#v-cap").closest("p").scrollTop = 0; $("#v-date").textContent = (p.kind === "fun" && p.album && p.album !== p.caption ? p.album + ", " : "") + nice(p.date); $("#v-count").textContent = `${n + 1} of ${photos.length}`;
     $$("[aria-current]", time).forEach((b) => b.removeAttribute("aria-current"));
     chip.setAttribute("aria-current", "true");
     const c = chip.getBoundingClientRect(), t = time.getBoundingClientRect();
@@ -156,30 +156,81 @@ const press = (group, on) => group.forEach((b) => b.setAttribute("aria-pressed",
     root.append(img, make("span", { textContent: p.caption }), make("time", { textContent: nice(p.date) }));
     return { root, button: root, img };
   };
-  // Fun photos: a picture with a title and whatever I wanted to say about it.
-  const funCard = (p) => {
-    const root = make("article", { className: "story" }), img = picture(p);
+  const opener = (p, img) => {
     const button = make("button", { type: "button" });
     button.setAttribute("aria-label", "Open photo: " + p.caption);
     button.append(img);
+    return button;
+  };
+  // Fun photos: a picture with a title and whatever I wanted to say about it.
+  const single = ([p]) => {
+    const root = make("article", { className: "story" }), img = picture(p), button = opener(p, img);
     root.append(button, make("h3", { textContent: p.caption }), make("time", { textContent: nice(p.date) }));
     if (p.thoughts) root.append(make("p", { textContent: p.thoughts }));
-    return { root, button, img };
+    return [{ root, button, img }];
   };
-  const wall = (list, box, more, card, first) => {
-    const set = { photos: list, cards: list.map(card) };
-    set.cards.forEach((c, n) => { c.root.hidden = n >= first; c.button.addEventListener("click", () => open(set, n)); });
-    box.replaceChildren(...set.cards.map((c) => c.root));
-    more.hidden = list.length <= first;
-    more.textContent = `Show all ${list.length} photos`;
+  // Albums: photos from one trip or hobby, side by side under its name. Nothing is cropped:
+  // photos in a row share a height, and the rows are split so the block is roughly square.
+  const TILES = 5;
+  const album = (list) => {
+    const root = make("article", { className: "story album" }), shown = list.slice(0, TILES);
+    const ratio = (p) => (p.w && p.h ? p.w / p.h : 4 / 3);
+    const tall = (row) => 1 / row.reduce((sum, p) => sum + ratio(p), 0);
+    const splits = shown.map((_, i) => (i ? [shown.slice(0, i), shown.slice(i)] : [shown]))
+      .filter((r) => list.length <= TILES || r.at(-1).length > 1);   // the "+2" sits on a small photo
+    const off = (rows) => Math.abs(rows.reduce((sum, r) => sum + tall(r), 0) - 1);
+    const rows = splits.reduce((best, r) => (off(r) < off(best) ? r : best));
+    const first = nice(list[0].date), last = nice(list.at(-1).date);
+    root.append(make("h3", { textContent: list[0].album }),
+      make("time", { textContent: (first === last ? first : first + " to " + last) + ", " + list.length + " photos" }));
+    const cards = [];
+    rows.forEach((row) => {
+      const line = make("div", { className: "tiles" });
+      row.forEach((p) => {
+        const img = picture(p), button = opener(p, img);
+        button.style.flexGrow = ratio(p);
+        cards.push({ root, button, img }); line.append(button);
+      });
+      root.append(line);
+    });
+    const end = cards.at(-1), rest = list.length - shown.length;
+    if (rest) {
+      end.button.append(make("b", { textContent: "+" + rest }));
+      end.button.setAttribute("aria-label", "Open photo: " + shown.at(-1).caption + ", and see " + rest + " more");
+    }
+    list.forEach((p) => { if (p.thoughts) root.append(make("p", { textContent: p.thoughts })); });
+    for (let i = 0; i < rest; i++) cards.push({ root, button: end.button, img: null });   // seen in the window only
+    return cards;
+  };
+  const wall = (groups, box, more, card, first) => {
+    const set = { photos: groups.flat(), cards: [] };
+    const roots = groups.map((g, i) => {
+      const from = set.cards.length, made = card(g);
+      set.cards.push(...made);
+      made.forEach((c, n) => { if (c.img) c.button.addEventListener("click", () => open(set, from + n)); });
+      made[0].root.hidden = i >= first;
+      return made[0].root;
+    });
+    box.replaceChildren(...roots);
+    more.hidden = groups.length <= first;
+    more.textContent = `Show all ${set.photos.length} photos`;
     more.addEventListener("click", () => {
-      set.cards.forEach((c) => { c.root.hidden = false; });
-      more.hidden = true; set.cards[first].button.focus();
+      roots.forEach((r) => { r.hidden = false; });
+      more.hidden = true; set.cards.find((c) => c.root === roots[first]).button.focus();
     });
   };
-  const fun = all.filter((p) => p.kind === "fun");
-  wall(all.filter((p) => p.kind !== "fun"), $("#photos"), $("#more"), workCard, 8);
-  wall(fun, $("#stories"), $("#more-fun"), funCard, 6);
+  // Photos sharing an album name form one group, told from the first day to the last.
+  const fun = [], named = new Map();
+  all.filter((p) => p.kind === "fun").forEach((p) => {
+    const key = (p.album || "").trim().toLowerCase();
+    if (key && named.has(key)) { named.get(key).push(p); return; }
+    const group = [p];
+    fun.push(group);
+    if (key) named.set(key, group);
+  });
+  fun.forEach((g) => g.sort((a, b) => a.date.localeCompare(b.date)));
+  wall(all.filter((p) => p.kind !== "fun").map((p) => [p]), $("#photos"), $("#more"), ([p]) => [workCard(p)], 8);
+  wall(fun, $("#stories"), $("#more-fun"), (g) => (g.length > 1 ? album(g) : single(g)), 6);
   $("#fun").hidden = !fun.length;   // the section appears with its first photo
   $("#v-prev").addEventListener("click", () => go(at - 1));
   $("#v-next").addEventListener("click", () => go(at + 1));

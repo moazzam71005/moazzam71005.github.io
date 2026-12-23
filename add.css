@@ -18,6 +18,12 @@
 .kind legend { font-weight: 600; font-size: 16px; }
 .desk .kind .tick { margin-block: 0; }
 .desk .more { margin-top: 12px; }
+.desk .more input { margin-bottom: 12px; }
+.together { padding: 12px 20px; margin-bottom: var(--s3); border-radius: var(--r); background: var(--tint); }
+.together fieldset { padding-bottom: 10px; }
+.together .when { margin-block: 12px; }
+.maybe, .as-album .cards .kind, .as-album .cards .when, .as-album .cards .more { display: none; }
+.as-album .maybe { display: inline; font-weight: 400; }
 .tick input { width: 20px; height: 20px; accent-color: var(--blue); }
 .note { margin-top: var(--s2); font-size: 16px; color: var(--ink-2); }
 .desk .drop { display: grid; gap: 4px; place-items: center; text-align: center; padding: var(--s4) var(--s3); border: 2px dashed var(--ink-2); border-radius: var(--r); background: var(--tint); font-weight: 400; cursor: pointer; }

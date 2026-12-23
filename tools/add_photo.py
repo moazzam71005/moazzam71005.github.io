@@ -61,6 +61,7 @@ def add(path, photos):
     while not valid(date):
         date = input("  Please use 2026-12-14, 2026-12 or 2026: ").strip()
     fun = input("  Just for fun, not work? y/n [n]: ").strip().lower() == "y"
+    album = " ".join(input("  Album, like Hunza trip (optional): ").split()) if fun else ""
     thoughts = input("  Your thoughts (optional): ").strip() if fun else ""
     img = ImageOps.exif_transpose(img).convert("RGB")
     img.thumbnail((1800, 1800), Image.LANCZOS)
@@ -72,9 +73,12 @@ def add(path, photos):
     clean.paste(img)  # a fresh image carries no location or camera data
     clean.save(FOLDER / name, quality=85, optimize=True, progressive=True)
     extra = {"kind": "fun"} if fun else {}
+    mates = [i for i, p in enumerate(photos) if album and p.get("kind") == "fun" and p.get("album", "").lower() == album.lower()]
+    if album:
+        extra["album"] = photos[mates[0]]["album"] if mates else album
     if thoughts:
         extra["thoughts"] = thoughts
-    photos.insert(0, {"file": name, "date": date, "caption": caption, "w": img.width, "h": img.height, **extra})
+    photos.insert(mates[-1] + 1 if mates else 0, {"file": name, "date": date, "caption": caption, "w": img.width, "h": img.height, **extra})
     print(f"  Added as gallery/{name}")
 
 

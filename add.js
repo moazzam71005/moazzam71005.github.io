@@ -94,10 +94,13 @@ async function work(label, job) {
   after && after();
 }
 
-/* ---------- section, caption, date and thoughts ---------- */
-function fields({ caption = "", date, kind = "work", thoughts = "" }) {
+/* ---------- section, caption, date, album and thoughts ---------- */
+const tidy = (t) => t.trim().replace(/\s+/g, " ");
+const same = (a, b) => (a || "").toLowerCase() === (b || "").toLowerCase();
+function fields({ caption = "", date, kind = "work", thoughts = "", album = "" }) {
   const [y, m, d] = date.split("-"), n = ++count;
-  const cap = el("textarea", { id: "cap" + n, rows: 2, maxLength: 200, required: true, value: caption });
+  const cap = el("textarea", { id: "cap" + n, rows: 2, maxLength: 200, value: caption });
+  cap.addEventListener("input", () => cap.setCustomValidity(""));
   const month = el("select", { id: "mon" + n }, el("option", { value: "", textContent: "No month" }),
     ...MONTHS.map((t, i) => el("option", { value: String(i + 1).padStart(2, "0"), textContent: t })));
   month.value = m || "";
@@ -108,17 +111,20 @@ function fields({ caption = "", date, kind = "work", thoughts = "" }) {
     return el("label", { className: "tick" }, r, " " + text);
   };
   const say2 = el("textarea", { id: "say" + n, rows: 4, maxLength: 800, value: thoughts });
-  const more = el("div", { className: "more", hidden: kind !== "fun" }, el("label", { htmlFor: say2.id, textContent: "Your thoughts (optional)" }), say2);
+  const alb = el("input", { id: "alb" + n, type: "text", maxLength: 60, autocomplete: "off", value: album });
+  alb.setAttribute("list", "albums");
+  const more = el("div", { className: "more", hidden: kind !== "fun" },
+    el("label", { htmlFor: alb.id, textContent: "Album (optional). Photos with the same album name are shown together" }), alb, el("label", { htmlFor: say2.id, textContent: "Your thoughts (optional)" }), say2);
   const box = el("fieldset", {},
     el("fieldset", { className: "kind" }, el("legend", { textContent: "Where should it go?" }), radio("work", "Work"), radio("fun", "Just for fun")),
-    el("label", { htmlFor: cap.id, textContent: "Caption" }), cap,
+    el("label", { htmlFor: cap.id }, "Caption", el("span", { className: "maybe", textContent: " (optional)" })), cap,
     el("div", { className: "when" },
       el("div", {}, el("label", { htmlFor: month.id, textContent: "Month" }), month),
       el("div", {}, el("label", { htmlFor: year.id, textContent: "Year" }), year)), more);
   const value = () => {
     const ym = year.value + (month.value && "-" + month.value);
-    const fun = box.querySelector("input[type=radio]:checked").value === "fun";
-    return { kind: fun ? "fun" : undefined, thoughts: say2.value.trim() || undefined, caption: cap.value.trim().replace(/\s+/g, " "), date: d && ym === y + "-" + m ? date : ym };   // keep an exact day if it was there
+    const fun = box.querySelector("input[type=radio]:checked")?.value === "fun";
+    return { kind: fun ? "fun" : undefined, album: tidy(alb.value) || undefined, thoughts: say2.value.trim() || undefined, caption: tidy(cap.value) || (fun && tidy(alb.value)) || "", date: d && ym === y + "-" + m ? date : ym };   // keep an exact day if it was there
   };
   return { box, cap, value };
 }
@@ -140,9 +146,33 @@ async function shrink(file) {
   return { blob, w: c.width, h: c.height };
 }
 
+// Several photos at once can become one album, with a single name, date and note.
+let group = null;
+function together() {
+  const on = $("#as-album").checked && drafts.length > 0;
+  $("#together").hidden = drafts.length < 2 && !on;
+  $("#album-box").hidden = !on;
+  $("#drafts-form").classList.toggle("as-album", on);
+  if (on && !group) {
+    const g = fields({ kind: "fun", date: drafts[0].value().date });
+    const name = g.box.querySelector("[id^=alb]"), n = ++count;
+    g.name = name; name.id = "name" + n;
+    name.addEventListener("input", () => name.setCustomValidity(""));
+    g.box.replaceChildren(el("label", { htmlFor: name.id, textContent: "Album name" }), name, g.box.querySelector(".when"),
+      ...g.box.querySelectorAll(".more > :nth-last-child(-n+2)"));
+    group = g; $("#album-box").replaceChildren(g.box);
+  }
+  // fields the album fills in must not block publishing
+  drafts.forEach((d) => d.box.querySelectorAll(".kind input, .when input, .when select, .more input, .more textarea").forEach((f) => { f.disabled = on; }));
+  return on;
+}
+$("#as-album").addEventListener("change", () => { together(); countUp(); if (!$("#album-box").hidden) group.name.focus(); });
+
 function countUp() {
+  if (!drafts.length) { $("#as-album").checked = false; group = null; $("#album-box").replaceChildren(); }
+  const album = together();
   $("#drafts-form").hidden = !drafts.length;
-  $("#publish").textContent = drafts.length > 1 ? "Publish " + drafts.length + " photos" : "Publish photo";
+  $("#publish").textContent = drafts.length > 1 ? "Publish " + (album ? "album of " : "") + drafts.length + " photos" : "Publish photo";
 }
 
 async function choose(files) {
@@ -161,7 +191,7 @@ async function choose(files) {
     } catch (e) { bad.push(e.message); }
   }
   bad.length ? say(bad.join(" "), true) : say("");
-  if (drafts.length) drafts.find((d) => !d.cap.value)?.cap.focus();
+  if (drafts.length === 1) drafts[0].cap.focus();
 }
 
 $("#files").addEventListener("change", (e) => { const f = [...e.target.files]; e.target.value = ""; choose(f); });
@@ -174,21 +204,39 @@ const drop = $("#drop");
 
 $("#drafts-form").addEventListener("submit", (e) => {
   e.preventDefault();
-  if (!drafts.every(ready)) return;
+  const album = together() && { name: tidy(group.name.value), ...(({ date, thoughts }) => ({ date, thoughts }))(group.value()) };
+  if (album) {
+    group.name.setCustomValidity(album.name ? "" : "Give the album a name");
+    if (!group.name.reportValidity()) return;
+  } else if (!drafts.every(ready)) return;
   const n = drafts.length, s = n > 1 ? "s" : "";
   work("Publishing…", async () => {
     for (const d of drafts) d.sha = d.sha || (await gh("git/blobs", "POST", { content: await toB64(d.blob), encoding: "base64" })).sha;
     const text = await save("Add " + n + " gallery photo" + s, (list, names) => {
       const used = new Set([...names, ...list.map((p) => p.file)]), added = [];
       for (const d of drafts) {
-        const { caption, ...rest } = d.value();
+        let { caption, ...rest } = d.value();
+        if (album) {
+          rest = { kind: "fun", album: album.name, thoughts: added.length ? undefined : album.thoughts, date: album.date };
+          caption = tidy(d.cap.value) || album.name;
+        }
+        const mates = list.filter((p) => p.kind === "fun" && p.album && same(p.album, rest.album));
+        if (rest.kind === "fun" && mates.length) { if (same(caption, rest.album)) caption = mates[0].album; rest.album = mates[0].album; }   // keep one spelling
         const stem = caption.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40).replace(/^-|-$/g, "") || "photo";
         let name = stem + ".jpg";
         for (let i = 2; used.has(name); i++) name = stem + "-" + i + ".jpg";
         used.add(name); d.name = name;
         added.push({ file: name, ...rest, caption, w: d.w, h: d.h });
       }
-      return { next: [...added, ...list], files: drafts.map((d) => ({ name: d.name, sha: d.sha })) };
+      // Photos joining an album go after the ones already in it, so its first photo stays first.
+      let next = [...list];
+      const news = [];
+      for (const p of added) {
+        const i = p.kind === "fun" && p.album ? next.findLastIndex((x) => x.kind === "fun" && same(x.album, p.album)) : -1;
+        if (i < 0) news.push(p); else next.splice(i + 1, 0, p);
+      }
+      next = [...news, ...next];
+      return { next, files: drafts.map((d) => ({ name: d.name, sha: d.sha })) };
     });
     drafts.forEach((d) => { fresh[d.name] = d.url; d.li.remove(); });
     drafts = []; countUp(); showPhotos();
@@ -197,12 +245,20 @@ $("#drafts-form").addEventListener("submit", (e) => {
 });
 
 /* ---------- photos already on the site ---------- */
+// Taking a photo out of an album must not lose what was written about the trip.
+function without(list, file) {
+  const gone = list.find((x) => x.file === file), rest = list.filter((x) => x.file !== file);
+  if (gone?.kind !== "fun" || !gone.album || !gone.thoughts) return rest;
+  const i = rest.findIndex((x) => x.kind === "fun" && same(x.album, gone.album));
+  return rest.map((x, n) => (n === i ? { ...x, thoughts: [gone.thoughts, x.thoughts].filter(Boolean).join("\n\n") } : x));
+}
 function showPhotos() {
+  $("#albums").replaceChildren(...[...new Set(photos.filter((p) => p.kind === "fun" && p.album).map((p) => p.album))].map((a) => el("option", { value: a })));
   const box = $("#photos");
   box.replaceChildren(...[...photos].sort((a, b) => b.date.localeCompare(a.date)).map((p) => {
     const side = el("div"), li = el("li", {}, el("img", { src: fresh[p.file] || "gallery/" + encodeURIComponent(p.file), alt: "", loading: "lazy" }), side);
     const button = (t, fn, main) => { const b = el("button", { type: "button", className: "btn" + (main ? " btn-main" : ""), textContent: t }); b.addEventListener("click", fn); return b; };
-    const plain = () => side.replaceChildren(el("p", { textContent: p.caption }), el("time", { textContent: nice(p.date) + (p.kind === "fun" ? ", just for fun" : "") }),
+    const plain = () => side.replaceChildren(el("p", { textContent: p.caption }), el("time", { textContent: nice(p.date) + (p.kind === "fun" ? (p.album ? ", in " + p.album : ", just for fun") : "") }),
       el("div", { className: "actions" }, button("Edit", edit), button("Remove", ask)));
     const edit = () => {
       const f = fields(p);
@@ -221,7 +277,7 @@ function showPhotos() {
       const no = button("Keep it", plain);
       side.replaceChildren(el("p", { textContent: "Remove this photo from your site? Old copies stay in the repository’s history on GitHub." }),
         el("div", { className: "actions" }, button("Remove photo", () => work("Removing…", async () => {
-          const text = await save("Remove a gallery photo", (list, names) => ({ next: list.filter((x) => x.file !== p.file), files: names.includes(p.file) ? [{ name: p.file, sha: null }] : [] }));
+          const text = await save("Remove a gallery photo", (list, names) => ({ next: without(list, p.file), files: names.includes(p.file) ? [{ name: p.file, sha: null }] : [] }));
           showPhotos();
           return () => untilLive(text, "Photo removed.");
         })), no));
