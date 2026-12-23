@@ -3,6 +3,8 @@
 // By hand: put the picture in this folder and copy an entry below.
 // "date" can be 2026-12-14, 2026-12 or just 2026.
 window.PHOTOS = [
+  {"file": "ridin.jpg", "kind": "fun", "album": "Ridin", "thoughts": "Horseriding is the GOATed", "date": "2026", "caption": "Ridin", "w": 1080, "h": 1071},
+  {"file": "ridin-2.jpg", "kind": "fun", "album": "Ridin", "date": "2026", "caption": "Ridin", "w": 1800, "h": 1350},
   {"file": "hometown-quetta.jpg", "kind": "fun", "album": "Hometown quetta", "thoughts": "Casual Quetta flexin", "date": "2025-12", "caption": "Hometown quetta", "w": 1350, "h": 1800},
   {"file": "hometown-quetta-2.jpg", "kind": "fun", "album": "Hometown quetta", "date": "2025-12", "caption": "Hometown quetta", "w": 1350, "h": 1800},
   {"file": "hometown-quetta-3.jpg", "kind": "fun", "album": "Hometown quetta", "date": "2025-12", "caption": "Hometown quetta", "w": 1350, "h": 1800},
