@@ -3,6 +3,10 @@
 // By hand: put the picture in this folder and copy an entry below.
 // "date" can be 2026-12-14, 2026-12 or just 2026.
 window.PHOTOS = [
+  {"file": "hometown-quetta.jpg", "kind": "fun", "album": "Hometown quetta", "thoughts": "Casual Quetta flexin", "date": "2025-12", "caption": "Hometown quetta", "w": 1350, "h": 1800},
+  {"file": "hometown-quetta-2.jpg", "kind": "fun", "album": "Hometown quetta", "date": "2025-12", "caption": "Hometown quetta", "w": 1350, "h": 1800},
+  {"file": "hometown-quetta-3.jpg", "kind": "fun", "album": "Hometown quetta", "date": "2025-12", "caption": "Hometown quetta", "w": 1350, "h": 1800},
+  {"file": "hometown-quetta-4.jpg", "kind": "fun", "album": "Hometown quetta", "date": "2025-12", "caption": "Hometown quetta", "w": 963, "h": 1280},
   {"file": "ridin.jpg", "kind": "fun", "album": "Ridin", "date": "2015-10", "caption": "Ridin", "w": 1080, "h": 1071},
   {"file": "fit-2026-talk.jpg", "date": "2026-12", "caption": "First author, first paper, first presenter..what an experience! IEEE FIT 2026, COMSATS University Islamabad", "w": 1174, "h": 1443},
   {"file": "fit-2026-banner.jpg", "date": "2026-12", "caption": "Most interesting track??", "w": 1174, "h": 1568},
