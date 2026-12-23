@@ -11,7 +11,7 @@ window.PHOTOS = [
   {"file": "fit-2026-colleague.jpg", "date": "2026-12", "caption": "With a colleague at IEEE FIT 2026, Islamabad", "w": 1173, "h": 1564},
   {"file": "indus-ai-week-sign.jpg", "date": "2026-02", "caption": "At Indus AI Week 2026", "w": 1172, "h": 1044},
   {"file": "hustle-hour-team.jpg", "date": "2025", "caption": "The Hustle Hour team and guests after the event", "w": 1042, "h": 782},
-  {"file": "hustle-hour-panel.jpg", "date": "2025", "caption": "Founders on the panel at The Hustle Hour", "w": 1169, "h": 782},
+  {"file": "hustle-hour-panel.jpg", "date": "2025", "caption": "Founders (Vector inc, Markaz, EcoBricks, SearchO'Pal) on the panel at The Hustle Hour", "w": 1169, "h": 782},
   {"file": "hustle-hour-seat.jpg", "date": "2025", "caption": "Always exciting to be at speakers panel!", "w": 1050, "h": 782},
   {"file": "tukl-2025-group.jpg", "date": "2025", "caption": "International Symposium on AI Governance and Risk Mitigation at NUST, organized by SEECS, led by Dr. Momina Moetesum", "w": 1391, "h": 782},
   {"file": "murabbi-2024-certificate.jpg", "date": "2024", "caption": "Finishing my first machine learning internship, at Murabbi Lab, NUST Dr. Nazia Perwaiz and Dr. Sidra Sultana", "w": 1173, "h": 1164}
