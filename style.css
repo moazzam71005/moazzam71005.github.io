@@ -151,6 +151,15 @@ summary:hover h3 { color: var(--blue-ink); }
 /* gallery: rows of equal height that keep each photo's own shape */
 .photos { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s2); margin-top: var(--s4); }
 .more { margin-top: var(--s4); }
+.stories { columns: 2; column-gap: var(--s4); margin-top: var(--s4); }
+.story { break-inside: avoid; padding-bottom: var(--s4); }
+.story button { display: block; width: 100%; padding: 0; border: 0; background: none; }
+.story img { width: 100%; border-radius: 6px; transition: filter .2s; }
+.story button:hover img { filter: brightness(1.08); }
+.story h3 { margin-top: 14px; font-size: 22px; line-height: 1.25; overflow-wrap: anywhere; }
+.story time { display: block; margin-top: 4px; font-size: 16px; color: var(--ink-2); }
+.story p { margin-top: 10px; max-width: 34em; white-space: pre-line; overflow-wrap: anywhere; }
+#v-more { display: block; white-space: pre-line; color: #d3d8df; }
 .photos::after { content: ""; flex: 1 1 0; }
 .photo { --r: 1; display: flex; flex-direction: column; justify-content: flex-start; flex: var(--r) 1 calc(var(--r) * 330px); max-width: calc(var(--r) * 460px); padding: 0; border: 0; background: none; text-align: left; line-height: 1.4; }
 .photo img { width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; border-radius: 6px; margin-bottom: 10px; transition: filter .2s; }
@@ -258,6 +267,7 @@ input[type=range]:active { cursor: grabbing; }
   .nav nav a { font-size: 15px; }
   .explain { padding-left: 0; }
   .photo { flex-basis: 100%; max-width: none; }
+  .stories { columns: 1; }
   dialog { width: 100vw; height: 100dvh; border-radius: 0; }
   #v-stage > div { padding: 12px 12px 0; }
   .v-bar { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px; }

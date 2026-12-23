@@ -53,12 +53,14 @@ const press = (group, on) => group.forEach((b) => b.setAttribute("aria-pressed",
 
 /* ---------- gallery ---------- */
 {
-  const photos = [...(window.PHOTOS || [])].sort((a, b) => b.date.localeCompare(a.date));
+  const all = [...(window.PHOTOS || [])].sort((a, b) => b.date.localeCompare(a.date));
+  const make = (tag, props) => Object.assign(document.createElement(tag), props);
   const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const nice = (d) => { const [y, m, day] = d.split("-"); return [day && +day, m && months[m - 1], y].filter(Boolean).join(" "); };
-  const box = $("#photos"), view = $("#viewer"), stage = $("#v-stage"), time = $("#v-time");
+  const view = $("#viewer"), stage = $("#v-stage"), time = $("#v-time");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   let at = 0, moving = 0;
+  let photos = [], cards = [], built = null;   // the set the window is showing: work or fun
 
   // The window takes on a dark shade of the photo's own colour.
   const shade = (img) => {
@@ -72,7 +74,7 @@ const press = (group, on) => group.forEach((b) => b.setAttribute("aria-pressed",
   const label = (n) => {
     at = n;
     const p = photos[n], img = stage.children[n].firstChild, chip = $$("button", time)[n];
-    $("#v-cap").textContent = p.caption; $("#v-date").textContent = nice(p.date); $("#v-count").textContent = `${n + 1} of ${photos.length}`;
+    $("#v-cap").textContent = p.caption; $("#v-more").textContent = (p.kind === "fun" && p.thoughts) || ""; $("#v-cap").closest("p").scrollTop = 0; $("#v-date").textContent = nice(p.date); $("#v-count").textContent = `${n + 1} of ${photos.length}`;
     $$("[aria-current]", time).forEach((b) => b.removeAttribute("aria-current"));
     chip.setAttribute("aria-current", "true");
     const c = chip.getBoundingClientRect(), t = time.getBoundingClientRect();
@@ -90,6 +92,8 @@ const press = (group, on) => group.forEach((b) => b.setAttribute("aria-pressed",
   };
   const build = () => {
     let year, group;
+    built = photos; at = 0;
+    stage.replaceChildren(); time.replaceChildren();
     photos.forEach((p, n) => {
       const slide = document.createElement("div"), big = new Image(p.w, p.h);
       big.loading = "lazy"; big.src = "gallery/" + p.file; big.alt = p.caption;
@@ -124,44 +128,59 @@ const press = (group, on) => group.forEach((b) => b.setAttribute("aria-pressed",
     try { await t.finished; } catch (e) { if (e.name !== "AbortError") throw e; }
     if (tagged === end) tag(null);
   };
-  const open = (n) => {
-    if (!stage.children.length) build();
+  const open = (set, n) => {
+    ({ photos, cards } = set);
+    if (built !== photos) build();
     stage.children[n].firstChild.loading = "eager";
-    morph(box.children[n].firstChild, () => { if (!view.open) view.showModal(); go(n, true); $("#v-next").focus({ preventScroll: true }); }, () => stage.children[n].firstChild);
+    morph(cards[n].img, () => { if (!view.open) view.showModal(); go(n, true); $("#v-next").focus({ preventScroll: true }); }, () => stage.children[n].firstChild);
   };
   const shut = () => {
     if (!view.open) return;
-    const card = box.children[at];
+    const card = cards[at];
     morph(stage.children[at].firstChild, () => {
       view.close();
-      if (!card.hidden) { card.scrollIntoView({ block: "nearest", behavior: "instant" }); card.focus({ preventScroll: true }); }
-    }, () => (card.hidden ? null : card.firstChild));
+      if (!card.root.hidden) { card.button.scrollIntoView({ block: "nearest", behavior: "instant" }); card.button.focus({ preventScroll: true }); }
+    }, () => (card.root.hidden ? null : card.img));
   };
-  box.replaceChildren();   // drop the no-JavaScript note, so children line up with photos
-  photos.forEach((p, n) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "photo";
-    const img = new Image();
-    img.loading = "lazy"; img.alt = "";
-    const fit = (w, h) => { b.style.setProperty("--r", w / h); };
-    if (p.w && p.h) { img.width = p.w; img.height = p.h; fit(p.w, p.h); }
-    else img.addEventListener("load", () => fit(img.naturalWidth, img.naturalHeight));
+  const picture = (p, fit) => {
+    const img = make("img", { loading: "lazy", alt: "" });
+    if (p.w && p.h) { img.width = p.w; img.height = p.h; fit && fit(p.w / p.h); }
+    else img.addEventListener("load", () => fit && fit(img.naturalWidth / img.naturalHeight));
     img.src = "gallery/" + p.file;
-    const cap = document.createElement("span"), when = document.createElement("time");
-    cap.textContent = p.caption; when.textContent = nice(p.date);
-    b.append(img, cap, when);
-    b.addEventListener("click", () => open(n));
-    b.hidden = n >= 8;
-    box.append(b);
-  });
-  const more = $("#more");
-  more.hidden = photos.length <= 8;
-  more.textContent = `Show all ${photos.length} photos`;
-  more.addEventListener("click", () => {
-    const rest = [...box.children].slice(8);
-    rest.forEach((b) => { b.hidden = false; });
-    more.hidden = true; rest[0].focus();
-  });
+    return img;
+  };
+  // Work photos: one button holding the picture, caption and date.
+  const workCard = (p) => {
+    const root = make("button", { type: "button", className: "photo" });
+    const img = picture(p, (r) => root.style.setProperty("--r", r));
+    root.append(img, make("span", { textContent: p.caption }), make("time", { textContent: nice(p.date) }));
+    return { root, button: root, img };
+  };
+  // Fun photos: a picture with a title and whatever I wanted to say about it.
+  const funCard = (p) => {
+    const root = make("article", { className: "story" }), img = picture(p);
+    const button = make("button", { type: "button" });
+    button.setAttribute("aria-label", "Open photo: " + p.caption);
+    button.append(img);
+    root.append(button, make("h3", { textContent: p.caption }), make("time", { textContent: nice(p.date) }));
+    if (p.thoughts) root.append(make("p", { textContent: p.thoughts }));
+    return { root, button, img };
+  };
+  const wall = (list, box, more, card, first) => {
+    const set = { photos: list, cards: list.map(card) };
+    set.cards.forEach((c, n) => { c.root.hidden = n >= first; c.button.addEventListener("click", () => open(set, n)); });
+    box.replaceChildren(...set.cards.map((c) => c.root));
+    more.hidden = list.length <= first;
+    more.textContent = `Show all ${list.length} photos`;
+    more.addEventListener("click", () => {
+      set.cards.forEach((c) => { c.root.hidden = false; });
+      more.hidden = true; set.cards[first].button.focus();
+    });
+  };
+  const fun = all.filter((p) => p.kind === "fun");
+  wall(all.filter((p) => p.kind !== "fun"), $("#photos"), $("#more"), workCard, 8);
+  wall(fun, $("#stories"), $("#more-fun"), funCard, 6);
+  $("#fun").hidden = !fun.length;   // the section appears with its first photo
   $("#v-prev").addEventListener("click", () => go(at - 1));
   $("#v-next").addEventListener("click", () => go(at + 1));
   $("#v-close").addEventListener("click", shut);

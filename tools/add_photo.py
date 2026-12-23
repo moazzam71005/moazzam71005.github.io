@@ -60,6 +60,8 @@ def add(path, photos):
     date = input(f"  Date, like 2026-12-14 or 2026-12 [{guess}]: ").strip() or guess
     while not valid(date):
         date = input("  Please use 2026-12-14, 2026-12 or 2026: ").strip()
+    fun = input("  Just for fun, not work? y/n [n]: ").strip().lower() == "y"
+    thoughts = input("  Your thoughts (optional): ").strip() if fun else ""
     img = ImageOps.exif_transpose(img).convert("RGB")
     img.thumbnail((1800, 1800), Image.LANCZOS)
     stem = re.sub(r"[^a-z0-9]+", "-", caption.lower()).strip("-")[:40].strip("-") or "photo"
@@ -69,7 +71,10 @@ def add(path, photos):
     clean = Image.new("RGB", img.size)
     clean.paste(img)  # a fresh image carries no location or camera data
     clean.save(FOLDER / name, quality=85, optimize=True, progressive=True)
-    photos.insert(0, {"file": name, "date": date, "caption": caption, "w": img.width, "h": img.height})
+    extra = {"kind": "fun"} if fun else {}
+    if thoughts:
+        extra["thoughts"] = thoughts
+    photos.insert(0, {"file": name, "date": date, "caption": caption, "w": img.width, "h": img.height, **extra})
     print(f"  Added as gallery/{name}")
 
 

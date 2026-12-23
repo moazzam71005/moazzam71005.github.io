@@ -11,9 +11,13 @@
 .desk fieldset { border: 0; padding: 0; min-width: 0; }
 .desk form { margin-top: var(--s3); }
 .desk label { display: block; font-weight: 600; font-size: 16px; margin-bottom: 6px; }
-.desk input:not([type=checkbox], [type=file]), .desk select, .desk textarea { width: 100%; min-height: 46px; padding: 10px 12px; border: 2px solid var(--ink-2); border-radius: var(--r); background: #fff; color: var(--ink); font: 400 17px/1.4 var(--text); }
+.desk input:not([type=checkbox], [type=radio], [type=file]), .desk select, .desk textarea { width: 100%; min-height: 46px; padding: 10px 12px; border: 2px solid var(--ink-2); border-radius: var(--r); background: #fff; color: var(--ink); font: 400 17px/1.4 var(--text); }
 .desk textarea { resize: vertical; }
 .desk .tick { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-block: 8px; font-weight: 400; }
+.kind { display: flex; flex-wrap: wrap; gap: 0 var(--s3); margin-bottom: 6px; }
+.kind legend { font-weight: 600; font-size: 16px; }
+.desk .kind .tick { margin-block: 0; }
+.desk .more { margin-top: 12px; }
 .tick input { width: 20px; height: 20px; accent-color: var(--blue); }
 .note { margin-top: var(--s2); font-size: 16px; color: var(--ink-2); }
 .desk .drop { display: grid; gap: 4px; place-items: center; text-align: center; padding: var(--s4) var(--s3); border: 2px dashed var(--ink-2); border-radius: var(--r); background: var(--tint); font-weight: 400; cursor: pointer; }

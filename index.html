@@ -189,6 +189,15 @@
   </div>
 </section>
 
+<section id="fun" hidden>
+  <div class="wrap">
+    <h2>Unsupervised</h2>
+    <p class="lead intro">What I get up to when there’s no dataset, no deadline and nobody grading.</p>
+    <div class="stories" id="stories"></div>
+    <button class="btn more" id="more-fun" type="button" hidden>Show all photos</button>
+  </div>
+</section>
+
 <section id="contact" class="contact">
   <div class="wrap">
     <div>
@@ -212,7 +221,7 @@
 <dialog id="viewer" aria-label="Photos">
   <div id="v-stage" tabindex="-1"></div>
   <div class="v-bar">
-    <p aria-live="polite"><span id="v-cap"></span><small><time id="v-date"></time> <span id="v-count"></span></small></p>
+    <p aria-live="polite"><span id="v-cap"></span> <span id="v-more"></span><small><time id="v-date"></time> <span id="v-count"></span></small></p>
     <div class="v-nav"><button class="btn" type="button" id="v-prev">Previous</button><button class="btn" type="button" id="v-next">Next</button><button class="btn" type="button" id="v-close">Close</button></div>
   </div>
   <ol id="v-time" aria-label="All photos by year"></ol>

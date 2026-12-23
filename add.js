@@ -7,7 +7,7 @@ const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 
 let key = localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || "";
-let photos = [], drafts = [], busy = false, count = 0;
+let photos = [], drafts = [], busy = false, count = 0, lastKind = "work";
 const fresh = {};   // previews of photos GitHub Pages has not put live yet
 
 /* ---------- small helpers ---------- */
@@ -45,7 +45,7 @@ function parse(text) {
   catch { throw new Error("The photo list on GitHub has a typing mistake in it. Fix gallery/photos.js, then try again."); }
 }
 const write = (head, list) => head + START + "[\n" + list.map((p) =>
-  "  {" + Object.entries(p).map(([k, v]) => JSON.stringify(k) + ": " + JSON.stringify(v)).join(", ") + "}").join(",\n") + "\n];\n";
+  "  {" + Object.entries(p).filter(([, v]) => v !== undefined).map(([k, v]) => JSON.stringify(k) + ": " + JSON.stringify(v)).join(", ") + "}").join(",\n") + "\n];\n";
 
 // Reads the newest list, applies one change, and saves everything as a single commit.
 async function save(message, change) {
@@ -94,22 +94,31 @@ async function work(label, job) {
   after && after();
 }
 
-/* ---------- caption and date fields ---------- */
-function fields(caption, date) {
+/* ---------- section, caption, date and thoughts ---------- */
+function fields({ caption = "", date, kind = "work", thoughts = "" }) {
   const [y, m, d] = date.split("-"), n = ++count;
   const cap = el("textarea", { id: "cap" + n, rows: 2, maxLength: 200, required: true, value: caption });
   const month = el("select", { id: "mon" + n }, el("option", { value: "", textContent: "No month" }),
     ...MONTHS.map((t, i) => el("option", { value: String(i + 1).padStart(2, "0"), textContent: t })));
   month.value = m || "";
   const year = el("input", { id: "yr" + n, type: "number", min: 1990, max: new Date().getFullYear() + 1, required: true, value: y });
-  const box = el("fieldset", {}, 
+  const radio = (value, text) => {
+    const r = el("input", { type: "radio", name: "kind" + n, value, checked: value === kind });
+    r.addEventListener("change", () => { lastKind = value; more.hidden = value !== "fun"; });
+    return el("label", { className: "tick" }, r, " " + text);
+  };
+  const say2 = el("textarea", { id: "say" + n, rows: 4, maxLength: 800, value: thoughts });
+  const more = el("div", { className: "more", hidden: kind !== "fun" }, el("label", { htmlFor: say2.id, textContent: "Your thoughts (optional)" }), say2);
+  const box = el("fieldset", {},
+    el("fieldset", { className: "kind" }, el("legend", { textContent: "Where should it go?" }), radio("work", "Work"), radio("fun", "Just for fun")),
     el("label", { htmlFor: cap.id, textContent: "Caption" }), cap,
     el("div", { className: "when" },
       el("div", {}, el("label", { htmlFor: month.id, textContent: "Month" }), month),
-      el("div", {}, el("label", { htmlFor: year.id, textContent: "Year" }), year)));
+      el("div", {}, el("label", { htmlFor: year.id, textContent: "Year" }), year)), more);
   const value = () => {
     const ym = year.value + (month.value && "-" + month.value);
-    return { caption: cap.value.trim().replace(/\s+/g, " "), date: d && ym === y + "-" + m ? date : ym };   // keep an exact day if it was there
+    const fun = box.querySelector("input[type=radio]:checked").value === "fun";
+    return { kind: fun ? "fun" : undefined, thoughts: say2.value.trim() || undefined, caption: cap.value.trim().replace(/\s+/g, " "), date: d && ym === y + "-" + m ? date : ym };   // keep an exact day if it was there
   };
   return { box, cap, value };
 }
@@ -143,7 +152,7 @@ async function choose(files) {
   for (const file of files) {
     try {
       const pic = await shrink(file), taken = new Date(file.lastModified || Date.now());
-      const f = fields("", taken.getFullYear() + "-" + String(taken.getMonth() + 1).padStart(2, "0"));
+      const f = fields({ kind: lastKind, date: taken.getFullYear() + "-" + String(taken.getMonth() + 1).padStart(2, "0") });
       const d = { ...pic, ...f, url: URL.createObjectURL(pic.blob) };
       const drop = el("button", { type: "button", className: "btn", textContent: "Leave out" });
       d.li = el("li", {}, el("img", { src: d.url, alt: "Preview of " + file.name }), el("div", {}, f.box, el("div", { className: "actions" }, drop)));
@@ -172,12 +181,12 @@ $("#drafts-form").addEventListener("submit", (e) => {
     const text = await save("Add " + n + " gallery photo" + s, (list, names) => {
       const used = new Set([...names, ...list.map((p) => p.file)]), added = [];
       for (const d of drafts) {
-        const { caption, date } = d.value();
+        const { caption, ...rest } = d.value();
         const stem = caption.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40).replace(/^-|-$/g, "") || "photo";
         let name = stem + ".jpg";
         for (let i = 2; used.has(name); i++) name = stem + "-" + i + ".jpg";
         used.add(name); d.name = name;
-        added.push({ file: name, date, caption, w: d.w, h: d.h });
+        added.push({ file: name, ...rest, caption, w: d.w, h: d.h });
       }
       return { next: [...added, ...list], files: drafts.map((d) => ({ name: d.name, sha: d.sha })) };
     });
@@ -193,15 +202,15 @@ function showPhotos() {
   box.replaceChildren(...[...photos].sort((a, b) => b.date.localeCompare(a.date)).map((p) => {
     const side = el("div"), li = el("li", {}, el("img", { src: fresh[p.file] || "gallery/" + encodeURIComponent(p.file), alt: "", loading: "lazy" }), side);
     const button = (t, fn, main) => { const b = el("button", { type: "button", className: "btn" + (main ? " btn-main" : ""), textContent: t }); b.addEventListener("click", fn); return b; };
-    const plain = () => side.replaceChildren(el("p", { textContent: p.caption }), el("time", { textContent: nice(p.date) }),
+    const plain = () => side.replaceChildren(el("p", { textContent: p.caption }), el("time", { textContent: nice(p.date) + (p.kind === "fun" ? ", just for fun" : "") }),
       el("div", { className: "actions" }, button("Edit", edit), button("Remove", ask)));
     const edit = () => {
-      const f = fields(p.caption, p.date);
+      const f = fields(p);
       const form = el("form", {}, f.box, el("div", { className: "actions" }, el("button", { type: "submit", className: "btn btn-main", textContent: "Save changes" }), button("Cancel", plain)));
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         if (ready(f)) work("Saving…", async () => {
-          const text = await save("Update a gallery caption", (list) => ({ next: list.map((x) => x.file === p.file ? { ...x, ...f.value() } : x), files: [] }));
+          const text = await save("Update a gallery photo", (list) => ({ next: list.map((x) => x.file === p.file ? { ...x, ...f.value() } : x), files: [] }));
           showPhotos();
           return () => untilLive(text, "Changes saved.");
         });
