@@ -158,15 +158,28 @@ summary:hover h3 { color: var(--blue-ink); }
 .photo:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .photo span { display: block; font-size: 16px; }
 .photo time { display: block; font-size: 15px; color: var(--ink-2); margin-top: 2px; }
-dialog { margin: auto; border: 0; padding: var(--s2); max-width: min(1100px, 100vw - 24px); max-height: 100dvh; background: var(--dark); color: var(--on-dark); border-radius: var(--r); }
+dialog { --room: var(--dark); margin: auto; border: 0; padding: 0; width: min(1120px, 100vw - 40px); height: min(800px, 100dvh - 40px); max-width: none; max-height: none; overflow: hidden; background: var(--room, var(--dark)); color: #fff; border-radius: 10px; transition: background-color .5s; }
+dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; }
 dialog::backdrop { background: #000c; }
-dialog img { max-height: calc(100dvh - 190px); width: auto; margin-inline: auto; }
-dialog figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px var(--s3); color: var(--on-dark); font-size: 16px; }
-dialog time { color: var(--on-dark-2); }
-.v-nav { display: flex; gap: 8px; margin-top: 12px; }
+#v-stage { display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; }
+#v-stage > div { flex: 0 0 100%; height: 100%; display: grid; place-items: center; padding: 20px 20px 0; scroll-snap-align: center; scroll-snap-stop: always; }
+#v-stage img { width: auto; height: auto; max-width: 100%; max-height: 100%; min-height: 0; border-radius: 4px; }
+.v-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s3); align-items: center; padding: 14px 20px; }
+.v-bar p { height: 78px; overflow: auto; font-size: 18px; line-height: 1.4; }
+.v-bar small { display: block; font-size: 16px; color: #d3d8df; }
+#v-count { margin-left: 12px; }
+.v-nav { display: flex; gap: 8px; }
 .v-nav .btn { color: #fff; border-color: #fff; }
 .v-nav .btn:hover { background: #fff; color: var(--ink); }
-.v-nav #v-close { margin-left: auto; }
+#v-time { display: flex; gap: 20px; overflow: auto hidden; overscroll-behavior: contain; scrollbar-width: none; padding: 10px 20px 14px; background: #0005; }
+#v-time li { display: flex; flex: none; align-items: center; gap: 6px; }
+#v-time b { margin-right: 4px; font-size: 16px; }
+#v-time button { flex: none; padding: 0; border: 0; background: none; border-radius: 4px; opacity: .6; transition: opacity .2s; }
+#v-time button:hover { opacity: 1; }
+#v-time [aria-current] { opacity: 1; box-shadow: 0 0 0 3px var(--mark); }
+#v-time img { width: auto; height: 52px; max-width: none; border-radius: 4px; }
+::view-transition-group(photo) { animation-duration: .38s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
 dialog :focus-visible { outline-color: var(--mark); }
 
 /* contact */
@@ -245,6 +258,12 @@ input[type=range]:active { cursor: grabbing; }
   .nav nav a { font-size: 15px; }
   .explain { padding-left: 0; }
   .photo { flex-basis: 100%; max-width: none; }
+  dialog { width: 100vw; height: 100dvh; border-radius: 0; }
+  #v-stage > div { padding: 12px 12px 0; }
+  .v-bar { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px; }
+  .v-bar p { height: 104px; font-size: 17px; }
+  .v-nav #v-close { margin-left: auto; }
+  #v-time { padding-inline: 12px; }
   .controls { padding: var(--s3) 20px; }
   .bars { gap: 3px; }
   .who button { width: 100%; text-align: left; }

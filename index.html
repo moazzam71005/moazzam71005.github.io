@@ -209,9 +209,13 @@
 
 <footer class="wrap"><p>Moazzam Imran, Islamabad. No cookies, no tracking.</p><a href="#top">Back to top</a></footer>
 
-<dialog id="viewer" aria-label="Photo">
-  <figure><img id="v-img" src="data:," alt=""><figcaption><span id="v-cap"></span><time id="v-date"></time></figcaption></figure>
-  <div class="v-nav"><button class="btn" type="button" id="v-prev">Previous</button><button class="btn" type="button" id="v-next">Next</button><button class="btn" type="button" id="v-close">Close</button></div>
+<dialog id="viewer" aria-label="Photos">
+  <div id="v-stage" tabindex="-1"></div>
+  <div class="v-bar">
+    <p aria-live="polite"><span id="v-cap"></span><small><time id="v-date"></time> <span id="v-count"></span></small></p>
+    <div class="v-nav"><button class="btn" type="button" id="v-prev">Previous</button><button class="btn" type="button" id="v-next">Next</button><button class="btn" type="button" id="v-close">Close</button></div>
+  </div>
+  <ol id="v-time" aria-label="All photos by year"></ol>
 </dialog>
 </body>
 </html>
