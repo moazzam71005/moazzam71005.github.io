@@ -1,0 +1,37 @@
+/* only used by add.html */
+.desk { padding-block: var(--s4) var(--s6); max-width: 860px; }
+.desk section { padding: 0; }
+.desk h1 { font: 400 clamp(36px, 6vw, 56px)/1.05 var(--display); letter-spacing: -.02em; margin-bottom: var(--s3); }
+.desk h2 { margin: var(--s5) 0 var(--s3); font-size: 28px; }
+.nav .wrap { justify-content: space-between; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.steps { list-style: decimal; padding-left: 1.3em; margin-block: var(--s3); }
+.steps li { padding: 8px 0 8px 6px; }
+.steps .btn { background: var(--ink); color: #fff; }
+.desk fieldset { border: 0; padding: 0; min-width: 0; }
+.desk form { margin-top: var(--s3); }
+.desk label { display: block; font-weight: 600; font-size: 16px; margin-bottom: 6px; }
+.desk input:not([type=checkbox], [type=file]), .desk select, .desk textarea { width: 100%; min-height: 46px; padding: 10px 12px; border: 2px solid var(--ink-2); border-radius: var(--r); background: #fff; color: var(--ink); font: 400 17px/1.4 var(--text); }
+.desk textarea { resize: vertical; }
+.desk .tick { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-block: 8px; font-weight: 400; }
+.tick input { width: 20px; height: 20px; accent-color: var(--blue); }
+.note { margin-top: var(--s2); font-size: 16px; color: var(--ink-2); }
+.desk .drop { display: grid; gap: 4px; place-items: center; text-align: center; padding: var(--s4) var(--s3); border: 2px dashed var(--ink-2); border-radius: var(--r); background: var(--tint); font-weight: 400; cursor: pointer; }
+.drop b { font-size: 22px; color: var(--blue-ink); }
+.drop:hover, .drop.over { border-color: var(--blue); background: #fff; }
+.drop:focus-within { outline: 3px solid var(--blue); outline-offset: 3px; }
+.cards > li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s3); padding-block: var(--s3); border-top: 1px solid var(--rule); align-items: start; }
+.cards img { width: 100%; max-height: 240px; object-fit: contain; object-position: left top; border-radius: var(--r); }
+.when { display: grid; grid-template-columns: 1fr 120px; gap: var(--s2); margin-top: 12px; }
+.cards .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s2); }
+.cards p { overflow-wrap: anywhere; }
+.cards time { color: var(--ink-2); font-size: 16px; }
+/* messages stay in view however far down the page you are */
+.status { position: fixed; z-index: 6; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(820px, 100% - 32px); padding: 14px 18px; border-radius: var(--r); background: var(--ink); color: #fff; font-weight: 600; font-size: 17px; }
+.status:empty { display: none; }
+.status.bad { background: #a3220c; }
+.btn:disabled { opacity: .55; cursor: default; }
+@media (max-width: 640px) {
+  .cards > li { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .cards img { width: auto; max-width: 100%; }
+}

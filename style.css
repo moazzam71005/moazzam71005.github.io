@@ -150,6 +150,7 @@ summary:hover h3 { color: var(--blue-ink); }
 
 /* gallery: rows of equal height that keep each photo's own shape */
 .photos { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s2); margin-top: var(--s4); }
+.more { margin-top: var(--s4); }
 .photos::after { content: ""; flex: 1 1 0; }
 .photo { --r: 1; display: flex; flex-direction: column; justify-content: flex-start; flex: var(--r) 1 calc(var(--r) * 330px); max-width: calc(var(--r) * 460px); padding: 0; border: 0; background: none; text-align: left; line-height: 1.4; }
 .photo img { width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; border-radius: 6px; margin-bottom: 10px; transition: filter .2s; }

@@ -73,7 +73,16 @@ const press = (group, on) => group.forEach((b) => b.setAttribute("aria-pressed",
     cap.textContent = p.caption; when.textContent = nice(p.date);
     b.append(img, cap, when);
     b.addEventListener("click", () => { show(n); view.showModal(); });
+    b.hidden = n >= 8;
     box.append(b);
+  });
+  const more = $("#more");
+  more.hidden = photos.length <= 8;
+  more.textContent = `Show all ${photos.length} photos`;
+  more.addEventListener("click", () => {
+    const rest = [...box.children].slice(8);
+    rest.forEach((b) => { b.hidden = false; });
+    more.hidden = true; rest[0].focus();
   });
   $("#v-prev").addEventListener("click", () => show(at - 1));
   $("#v-next").addEventListener("click", () => show(at + 1));

@@ -6,19 +6,18 @@ Plain HTML, CSS and JavaScript with no build step. Edit a file, push, and GitHub
 
 ## Add a photo to the gallery
 
-1. Drag one or more pictures onto `add-photo.cmd`.
-2. Type a caption and a date.
-3. Answer `y` to publish.
+Open https://moazzam71005.github.io/add on a phone or computer, choose photos, write a caption and date, and publish. The same page edits and removes photos.
 
-The tool shrinks the picture and removes hidden details such as its location. It needs Python and Pillow (`python -m pip install pillow`).
+The first time on each device it asks for a GitHub key (a fine-grained token). Limit it to this repository, with Contents set to Read and write. The key stays in that browser and is never part of this repository.
 
-To change or remove a photo, edit `gallery/photos.js`.
+Without a key: drag pictures onto `add-photo.cmd` on the computer that has this folder. It needs Python and Pillow.
 
 ## Files
 
 - `index.html`: all the text
 - `cinescout.html`, `demo.js`: a simulated scan you can try. It is generated in the browser and contains no patient data
 - `style.css`: colours and layout (colours are at the top)
+- `add.html`, `add.js`, `add.css`: the add-photos page
 - `main.js`: navigation, filters, gallery
 
 Links ending in `?for=professor`, `?for=hiring` or `?for=student` open the short guide for that reader.

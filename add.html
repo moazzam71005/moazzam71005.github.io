@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Add photos</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="add.css">
+<script src="add.js" defer></script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a href="./#gallery">Back to the site</a>
+    <button class="btn" id="forget" type="button" hidden>Disconnect this device</button>
+  </div>
+</header>
+<main class="wrap desk">
+  <h1>Add photos</h1>
+
+  <section id="connect" hidden>
+    <p class="lead">Only you can publish here. Connect this device to GitHub once, and after that you just pick photos.</p>
+    <ol class="steps">
+      <li><a class="btn" href="https://github.com/settings/personal-access-tokens/new?name=Portfolio+photos&amp;description=Lets+my+add-photos+page+publish+to+my+portfolio&amp;target_name=moazzam71005&amp;expires_in=365&amp;contents=write" target="_blank" rel="noopener noreferrer">Create a key on GitHub</a></li>
+      <li>Under <b>Repository access</b>, pick <b>Only select repositories</b> and choose <b>moazzam71005.github.io</b>.</li>
+      <li>Under <b>Permissions</b>, check that <b>Contents</b> says <b>Read and write</b>.</li>
+      <li>Press <b>Generate token</b>, copy it, and paste it here.</li>
+    </ol>
+    <form id="key-form">
+      <label for="key">Your key</label>
+      <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <label class="tick"><input id="keep" type="checkbox" checked> Remember it on this device</label>
+      <button class="btn btn-main" type="submit">Connect</button>
+      <p class="note">The key stays in this browser and is sent only to GitHub. Don’t paste it anywhere else.</p>
+    </form>
+  </section>
+
+  <section id="work" hidden>
+    <label class="drop" id="drop">
+      <input id="files" type="file" accept="image/*" multiple class="sr">
+      <b>Choose photos</b>
+      <span>or drop them here. They are made web-sized, and location details are removed.</span>
+    </label>
+    <form id="drafts-form" hidden>
+      <ul id="drafts" class="cards"></ul>
+      <button class="btn btn-main" id="publish" type="submit">Publish</button>
+    </form>
+  </section>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <section id="existing" hidden>
+    <h2>On your site now</h2>
+    <ul id="photos" class="cards"></ul>
+  </section>
+</main>
+</body>
+</html>
