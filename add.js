@@ -131,11 +131,26 @@ function fields({ caption = "", date, kind = "work", thoughts = "", album = "" }
 const ready = (f) => { f.cap.setCustomValidity(f.value().caption ? "" : "Write a caption"); return f.cap.reportValidity(); };
 
 /* ---------- new photos ---------- */
-async function shrink(file) {
-  const url = URL.createObjectURL(file), img = new Image();
-  try { img.src = url; await img.decode(); }
-  catch { throw new Error(file.name + " couldn’t be opened. If it’s an iPhone HEIC photo, add it from the iPhone or convert it to JPG first."); }
+async function load(blob) {
+  const url = URL.createObjectURL(blob), img = new Image();
+  try { img.src = url; await img.decode(); return img; }
   finally { URL.revokeObjectURL(url); }
+}
+// HEIC files say so in their first bytes, whatever the file is called.
+const isHeic = async (file) => /^ftyp(hei|hev|mif|msf)/.test(new TextDecoder("latin1").decode(await file.slice(4, 12).arrayBuffer()));
+
+async function shrink(file) {
+  let img;
+  try { img = await load(file); }   // iPhones and Macs open HEIC themselves
+  catch {
+    if (!await isHeic(file)) throw new Error(file.name + " couldn’t be opened. It may be damaged, or not a photo.");
+    say("Converting " + file.name + " from HEIC. This can take a few seconds…");
+    let heicTo;
+    try { ({ heicTo } = await import("./vendor/heic-to.js")); }   // large, so only fetched when a HEIC photo needs it
+    catch { throw new Error("The HEIC converter didn’t load. Check your internet and try " + file.name + " again."); }
+    try { img = await load(await heicTo({ blob: file, type: "image/jpeg", quality: 0.95 })); }
+    catch { throw new Error(file.name + " is a HEIC photo that couldn’t be read. Save it as JPG and try again."); }
+  }
   const s = Math.min(1, 1800 / Math.max(img.naturalWidth, img.naturalHeight));
   const c = el("canvas", { width: Math.max(1, Math.round(img.naturalWidth * s)), height: Math.max(1, Math.round(img.naturalHeight * s)) });
   const g = c.getContext("2d");

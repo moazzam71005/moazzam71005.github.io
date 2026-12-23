@@ -16,6 +16,12 @@ try:
 except ImportError:
     sys.exit("Pillow is missing. Run this once: python -m pip install pillow")
 
+try:
+    import pillow_heif  # optional: python -m pip install pillow-heif
+    pillow_heif.register_heif_opener()
+except ImportError:
+    pass
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FOLDER = ROOT / "gallery"
 LIST = FOLDER / "photos.js"
@@ -93,7 +99,7 @@ def main():
             add(f, photos)
             save(head, photos)
         except (OSError, ValueError) as e:
-            print(f"  Skipped {f.name}: {e}\n  iPhone HEIC photos need converting to JPG first.")
+            print(f"  Skipped {f.name}: {e}\n  For iPhone HEIC photos, run this once: python -m pip install pillow-heif")
     added = len(photos) - before
     if added and input("\nPublish to the website now? y/n: ").strip().lower() == "y":
         git = ["git", "-C", str(ROOT)]

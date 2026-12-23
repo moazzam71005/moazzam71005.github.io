@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'self' https://api.github.com; worker-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>Add photos</title>
@@ -41,9 +41,9 @@
 
   <section id="work" hidden>
     <label class="drop" id="drop">
-      <input id="files" type="file" accept="image/*" multiple class="sr">
+      <input id="files" type="file" accept="image/*,.heic,.heif" multiple class="sr">
       <b>Choose photos</b>
-      <span>or drop them here. They are made web-sized, and location details are removed.</span>
+      <span>or drop them here. iPhone HEIC photos work too. They are made web-sized, and location details are removed.</span>
     </label>
     <form id="drafts-form" hidden>
       <div id="together" class="together" hidden>

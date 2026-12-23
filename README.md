@@ -20,6 +20,7 @@ Without a key: drag pictures onto `add-photo.cmd` on the computer that has this 
 - `cinescout.html`, `demo.js`: a simulated scan you can try. It is generated in the browser and contains no patient data
 - `style.css`: colours and layout (colours are at the top)
 - `add.html`, `add.js`, `add.css`: the add-photos page
+- `vendor/heic-to.js`: opens iPhone HEIC photos on the add-photos page. [heic-to](https://github.com/hoppergee/heic-to) 1.6.7, unmodified, LGPL-3.0
 - `main.js`: navigation, filters, gallery
 
 Links ending in `?for=professor`, `?for=hiring` or `?for=student` open the short guide for that reader.

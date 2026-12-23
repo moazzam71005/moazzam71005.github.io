@@ -4,14 +4,23 @@ const press = (group, on) => group.forEach((b) => b.setAttribute("aria-pressed",
 
 /* ---------- nav: mark the section you are reading ---------- */
 {
-  const links = $$(".nav nav a");
+  // Unsupervised joins the menu once it has a photo to show.
+  const none = !(window.PHOTOS || []).some((p) => p.kind === "fun");
+  $("#unsupervised").hidden = none; $('.nav a[href="#unsupervised"]').hidden = none;
+  const bar = $(".nav nav"), links = $$("a", bar).filter((a) => !a.hidden);
+  let was = -1;
   const parts = links.map((a) => $(a.hash));
   const mark = () => {
     const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
     let at = -1;
     parts.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * 0.35) at = i; });
     if (end) at = parts.length - 1;
+    if (at === was) return;
+    was = at;
     links.forEach((a, i) => (i === at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    // On a phone the menu is wider than the screen, so keep the current name in view.
+    const a = links[Math.max(at, 0)];
+    bar.scrollTo({ left: a.offsetLeft - bar.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
   };
   addEventListener("scroll", mark, { passive: true });
   addEventListener("resize", mark);
@@ -231,7 +240,6 @@ const press = (group, on) => group.forEach((b) => b.setAttribute("aria-pressed",
   fun.forEach((g) => g.sort((a, b) => a.date.localeCompare(b.date)));
   wall(all.filter((p) => p.kind !== "fun").map((p) => [p]), $("#photos"), $("#more"), ([p]) => [workCard(p)], 8);
   wall(fun, $("#stories"), $("#more-fun"), (g) => (g.length > 1 ? album(g) : single(g)), 6);
-  $("#fun").hidden = !fun.length;   // the section appears with its first photo
   $("#v-prev").addEventListener("click", () => go(at - 1));
   $("#v-next").addEventListener("click", () => go(at + 1));
   $("#v-close").addEventListener("click", shut);
