@@ -3,6 +3,9 @@
 // By hand: put the picture in this folder and copy an entry below.
 // "date" can be 2026-12-14, 2026-12 or just 2026.
 window.PHOTOS = [
+  {"file": "ballin.jpg", "kind": "fun", "album": "Ballin", "date": "2025-11", "caption": "Ballin", "w": 1800, "h": 1013},
+  {"file": "ballin-2.jpg", "kind": "fun", "album": "Ballin", "date": "2025-11", "caption": "Ballin", "w": 1013, "h": 1800},
+  {"file": "ballin-3.jpg", "kind": "fun", "album": "Ballin", "date": "2025-11", "caption": "Ballin", "w": 544, "h": 1200},
   {"file": "tolipeer.jpg", "kind": "fun", "album": "Tolipeer", "thoughts": "Snowy relief", "date": "2026-02", "caption": "Tolipeer", "w": 1800, "h": 1350},
   {"file": "tolipeer-2.jpg", "kind": "fun", "album": "Tolipeer", "date": "2026-02", "caption": "Tolipeer", "w": 1350, "h": 1800},
   {"file": "tolipeer-3.jpg", "kind": "fun", "album": "Tolipeer", "date": "2026-02", "caption": "Tolipeer", "w": 1350, "h": 1800},
