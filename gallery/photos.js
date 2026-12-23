@@ -5,7 +5,7 @@
 window.PHOTOS = [
   {"file": "fit-2026-talk.jpg", "date": "2026-12", "caption": "Presenting my first conference paper at IEEE FIT 2026, COMSATS University Islamabad", "w": 1174, "h": 1443},
   {"file": "fit-2026-banner.jpg", "date": "2026-12", "caption": "Outside the Deep Learning and Explainable AI track at IEEE FIT 2026", "w": 1174, "h": 1568},
-  {"file": "fit-2026-hall.jpg", "date": "2026-12", "caption": "The main hall at the 23rd Frontiers of Information Technology conference", "w": 1044, "h": 784},
+  {"file": "fit-2026-hall.jpg", "date": "2026-12", "caption": "at the 23rd Frontiers of Information Technology conference", "w": 1044, "h": 784},
   {"file": "indus-ai-week.jpg", "date": "2026-02", "caption": "Applied AI on AWS training at Indus AI Week, nominated by NUST", "w": 1044, "h": 784},
   {"file": "hustle-hour-podium.jpg", "date": "2025", "caption": "Hosting is fun..", "w": 1047, "h": 1568},
   {"file": "fit-2026-colleague.jpg", "date": "2026-12", "caption": "With a colleague at IEEE FIT 2026, Islamabad", "w": 1173, "h": 1564},
