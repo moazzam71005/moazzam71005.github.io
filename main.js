@@ -42,7 +42,11 @@ const press = (group, on) => group.forEach((b) => b.setAttribute("aria-pressed",
 /* ---------- paper: compare slider and scores ---------- */
 {
   const w = $("#wipe"), i = $("input", w);
-  i.addEventListener("input", () => w.style.setProperty("--x", i.value + "%"));
+  const draw = () => w.style.setProperty("--x", i.value + "%");
+  i.addEventListener("input", draw);   // keyboard
+  const drag = (e) => { const b = w.getBoundingClientRect(); i.value = (e.clientX - b.left) / b.width * 100; draw(); };
+  w.addEventListener("pointerdown", (e) => { if (e.button) return; w.setPointerCapture(e.pointerId); drag(e); });
+  w.addEventListener("pointermove", (e) => { if (w.hasPointerCapture(e.pointerId)) drag(e); });
   const btns = $$("#scores button");
   btns.forEach((b) => b.addEventListener("click", () => { press(btns, b); $("#score-text").textContent = b.dataset.t; }));
 }

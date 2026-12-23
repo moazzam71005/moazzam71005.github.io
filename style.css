@@ -87,12 +87,12 @@ figcaption { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
 .paper h3 { font-size: 26px; text-wrap: balance; }
 .authors { margin-top: 12px; }
 .venue { color: var(--ink-2); margin-bottom: var(--s2); }
-.wipe { position: relative; --x: 50%; border-radius: var(--r); overflow: hidden; }
-.wipe img { width: 100%; }
+.wipe { position: relative; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; --x: 50%; border-radius: var(--r); overflow: hidden; }
+.wipe img { width: 100%; pointer-events: none; }
 .wipe .over { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--x)); }
 .wipe-line { position: absolute; inset-block: 0; left: var(--x); width: 4px; margin-left: -2px; background: #fff; pointer-events: none; }
 .wipe-line::after { content: "\2190\2009\2192"; position: absolute; top: 50%; left: 50%; translate: -50% -50%; background: #fff; color: #000; font: 700 18px/44px var(--text); width: 56px; text-align: center; border-radius: var(--r); }
-.wipe input { position: absolute; inset: 0; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.wipe input[type=range] { position: absolute; inset: 0; height: 100%; opacity: 0; pointer-events: none; }
 .wipe:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
 .scores { margin-top: var(--s2); }
 .scores button { display: grid; grid-template-columns: 6em 1fr 3em; gap: var(--s2); align-items: center; width: calc(100% + 24px); min-height: 44px; padding: 0 12px; margin-inline: -12px; background: none; border: 0; border-radius: var(--r); font-weight: 600; text-align: left; }
