@@ -165,48 +165,34 @@ const press = (group, on) => group.forEach((b) => b.setAttribute("aria-pressed",
     root.append(img, make("span", { textContent: p.caption }), make("time", { textContent: nice(p.date) }));
     return { root, button: root, img };
   };
-  const opener = (p, img) => {
-    const button = make("button", { type: "button" });
-    button.setAttribute("aria-label", "Open photo: " + p.caption);
-    button.append(img);
-    return button;
-  };
-  // Fun photos: a picture with a title and whatever I wanted to say about it.
-  const single = ([p]) => {
-    const root = make("article", { className: "story" }), img = picture(p), button = opener(p, img);
-    root.append(button, make("h3", { textContent: p.caption }), make("time", { textContent: nice(p.date) }));
-    if (p.thoughts) root.append(make("p", { textContent: p.thoughts }));
-    return [{ root, button, img }];
-  };
-  // Albums: photos from one trip or hobby, side by side under its name. Nothing is cropped:
-  // photos in a row share a height, and the rows are split so the block is roughly square.
-  const TILES = 5;
+  // Fun photos: a journal page per album, its photos spread out like cards.
+  // Each spot is [across %, down %, tilt], picked by how many photos are on the page.
+  const SPOTS = [
+    [[50, 50, -2]],
+    [[29, 48, -5], [70, 53, 4]],
+    [[22, 53, -7], [50, 46, 2], [78, 54, 6]],
+    [[18, 54, -8], [39, 45, -2], [61, 55, 3], [82, 47, 7]],
+    [[20, 46, -8], [34, 57, -3], [51, 44, 2], [67, 57, -2], [83, 47, 8]],
+  ];
   const album = (list) => {
-    const root = make("article", { className: "story album" }), shown = list.slice(0, TILES);
-    const ratio = (p) => (p.w && p.h ? p.w / p.h : 4 / 3);
-    const tall = (row) => 1 / row.reduce((sum, p) => sum + ratio(p), 0);
-    const splits = shown.map((_, i) => (i ? [shown.slice(0, i), shown.slice(i)] : [shown]))
-      .filter((r) => list.length <= TILES || r.at(-1).length > 1);   // the "+2" sits on a small photo
-    const off = (rows) => Math.abs(rows.reduce((sum, r) => sum + tall(r), 0) - 1);
-    const rows = splits.reduce((best, r) => (off(r) < off(best) ? r : best));
-    const first = nice(list[0].date), last = nice(list.at(-1).date);
-    root.append(make("h3", { textContent: list[0].album }),
-      make("time", { textContent: (first === last ? first : first + " to " + last) + ", " + list.length + " photos" }));
-    const cards = [];
-    rows.forEach((row) => {
-      const line = make("div", { className: "tiles" });
-      row.forEach((p) => {
-        const img = picture(p), button = opener(p, img);
-        button.style.flexGrow = ratio(p);
-        cards.push({ root, button, img }); line.append(button);
-      });
-      root.append(line);
+    const root = make("article", { className: "story" }), spread = make("div", { className: "spread" });
+    const shown = list.slice(0, SPOTS.length), rest = list.length - shown.length;
+    const cards = shown.map((p, i) => {
+      const [x, y, tilt] = SPOTS[shown.length - 1][i], button = make("button", { type: "button" });
+      // Every print covers about the same area, whatever its shape.
+      const img = picture(p, (r) => button.style.setProperty("--w", Math.min(56, [50, 44, 38, 36, 35][shown.length - 1] * Math.sqrt(r)) + "%"));
+      button.setAttribute("aria-label", "Open photo: " + p.caption);
+      button.style.left = x + "%"; button.style.top = y + "%"; button.style.setProperty("--tilt", tilt + "deg");
+      button.append(img); spread.append(button);
+      return { root, button, img };
     });
-    const end = cards.at(-1), rest = list.length - shown.length;
+    const end = cards.at(-1), first = nice(list[0].date), last = nice(list.at(-1).date);
     if (rest) {
       end.button.append(make("b", { textContent: "+" + rest }));
       end.button.setAttribute("aria-label", "Open photo: " + shown.at(-1).caption + ", and see " + rest + " more");
     }
+    root.append(spread, make("h3", { textContent: (list.length > 1 && list[0].album) || list[0].caption }),
+      make("time", { textContent: (first === last ? first : first + " to " + last) + (list.length > 1 ? ", " + list.length + " photos" : "") }));
     list.forEach((p) => { if (p.thoughts) root.append(make("p", { textContent: p.thoughts })); });
     for (let i = 0; i < rest; i++) cards.push({ root, button: end.button, img: null });   // seen in the window only
     return cards;
@@ -239,7 +225,31 @@ const press = (group, on) => group.forEach((b) => b.setAttribute("aria-pressed",
   });
   fun.forEach((g) => g.sort((a, b) => a.date.localeCompare(b.date)));
   wall(all.filter((p) => p.kind !== "fun").map((p) => [p]), $("#photos"), $("#more"), ([p]) => [workCard(p)], 8);
-  wall(fun, $("#stories"), $("#more-fun"), (g) => (g.length > 1 ? album(g) : single(g)), 6);
+  wall(fun, $("#stories"), $("#more-fun"), album, 6);
+
+  // Unsupervised stays a closed pile until someone takes the dare, then the photos scatter to their pages.
+  const gate = $("#gate"), stories = $("#stories"), moreFun = $("#more-fun"), hasMore = !moreFun.hidden;
+  moreFun.hidden = true;
+  $("#pile").append(...fun.slice(0, 5).map((g) => picture(g[0])));
+  const prints = () => $$(".story:not([hidden]) .spread img", stories);
+  const fetchAll = () => prints().forEach((img) => { img.loading = "eager"; });
+  ["pointerenter", "focus"].forEach((t) => gate.addEventListener(t, fetchAll, { once: true }));   // a head start
+  gate.addEventListener("click", async () => {
+    if (gate.disabled) return;
+    gate.disabled = true; fetchAll();
+    await Promise.race([Promise.allSettled(prints().map((img) => img.decode())), new Promise((r) => setTimeout(r, 600))]);
+    const p = $("#pile").getBoundingClientRect(), x = p.left + p.width / 2, y = p.top + p.height / 2;
+    gate.hidden = true; stories.hidden = false; moreFun.hidden = !hasMore;
+    stories.focus({ preventScroll: true });
+    if (calm.matches) return;
+    const spots = prints().map((img) => {
+      const b = img.parentNode, r = b.getBoundingClientRect();
+      return [b, x - r.left - r.width / 2, y - r.top - r.height / 2];
+    });
+    spots.forEach(([b, dx, dy], i) => b.animate(
+      [{ transform: `translate(${dx}px, ${dy}px) rotate(${(i % 5 - 2) * 9}deg) scale(.7)` }, { transform: "none" }],
+      { duration: 650, delay: i * 25, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "backwards" }));
+  });
   $("#v-prev").addEventListener("click", () => go(at - 1));
   $("#v-next").addEventListener("click", () => go(at + 1));
   $("#v-close").addEventListener("click", shut);
