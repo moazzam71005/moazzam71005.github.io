@@ -175,7 +175,7 @@ const press = (group, on) => group.forEach((b) => b.setAttribute("aria-pressed",
     [[20, 46, -8], [34, 57, -3], [51, 44, 2], [67, 57, -2], [83, 47, 8]],
   ];
   const album = (list) => {
-    const root = make("article", { className: "story" }), spread = make("div", { className: "spread" });
+    const root = make("article", { className: "story taped" }), spread = make("div", { className: "spread" });
     const shown = list.slice(0, SPOTS.length), rest = list.length - shown.length;
     const cards = shown.map((p, i) => {
       const [x, y, tilt] = SPOTS[shown.length - 1][i], button = make("button", { type: "button" });
@@ -186,7 +186,8 @@ const press = (group, on) => group.forEach((b) => b.setAttribute("aria-pressed",
       button.append(img); spread.append(button);
       return { root, button, img };
     });
-    const end = cards.at(-1), first = nice(list[0].date), last = nice(list.at(-1).date);
+    const end = cards.at(-1), first = nice(list[0].date), final = list.at(-1).date;
+    const last = final.startsWith(list[0].date) ? first : nice(final);   // "2026" already covers "February 2026"
     if (rest) {
       end.button.append(make("b", { textContent: "+" + rest }));
       end.button.setAttribute("aria-label", "Open photo: " + shown.at(-1).caption + ", and see " + rest + " more");
