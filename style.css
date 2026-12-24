@@ -66,8 +66,9 @@ figcaption { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
 
 /* opening */
 .hero { padding-block: var(--s5); }
+.hero h1 { font-size: clamp(50px, 8vw, 112px); line-height: .96; letter-spacing: -.03em; }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--s5); align-items: center; }
-.hero .lead { margin-block: var(--s3) var(--s4); max-width: 32em; }
+.hero .lead { margin-block: var(--s4); max-width: 32em; }
 .hero figure img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 40% 60%; border-radius: var(--r); }
 
 /* reader guide */
