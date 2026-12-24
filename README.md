@@ -25,4 +25,4 @@ Without a key: drag pictures onto `add-photo.cmd` on the computer that has this 
 
 Links ending in `?for=professor`, `?for=hiring` or `?for=student` open the short guide for that reader.
 
-The skin lesion image comes from HAM10000 (CC BY-NC 4.0). Archivo is licensed under the SIL OFL.
+The skin lesion image comes from HAM10000 (CC BY-NC 4.0). Archivo and Kalam are licensed under the SIL OFL.
