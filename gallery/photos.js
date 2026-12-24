@@ -12,7 +12,7 @@ window.PHOTOS = [
   {"file": "tolipeer-3.jpg", "kind": "fun", "album": "Tolipeer", "date": "2026-02", "caption": "Tolipeer", "w": 1350, "h": 1800},
   {"file": "tolipeer-4.jpg", "kind": "fun", "album": "Tolipeer", "date": "2026-02", "caption": "Tolipeer", "w": 1800, "h": 1355},
   {"file": "tolipeer-5.jpg", "kind": "fun", "album": "Tolipeer", "date": "2026-02", "caption": "Tolipeer", "w": 1350, "h": 1800},
-  {"file": "ridin.jpg", "kind": "fun", "album": "Ridin", "thoughts": "Horseriding is the GOATed", "date": "2026", "caption": "Ridin", "w": 1080, "h": 1071},
+  {"file": "ridin.jpg", "kind": "fun", "album": "Ridin", "thoughts": "Horseriding is a top 5 experience", "date": "2026", "caption": "Ridin", "w": 1080, "h": 1071},
   {"file": "ridin-2.jpg", "kind": "fun", "album": "Ridin", "date": "2026", "caption": "Ridin", "w": 1800, "h": 1350},
   {"file": "hometown-quetta.jpg", "kind": "fun", "album": "Hometown quetta", "thoughts": "Casual Quetta flexin", "date": "2025-12", "caption": "Hometown quetta", "w": 1350, "h": 1800},
   {"file": "hometown-quetta-2.jpg", "kind": "fun", "album": "Hometown quetta", "date": "2025-12", "caption": "Hometown quetta", "w": 1350, "h": 1800},
