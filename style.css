@@ -85,8 +85,9 @@ figcaption { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
 .nav-name { flex: none; display: flex; font-weight: 700; white-space: nowrap; }
 .side { display: flex; width: 0; overflow: hidden; transition: width .8s cubic-bezier(.4, 0, .2, 1); }
 .side:last-child { justify-content: flex-end; }
-.side span { flex: none; }
+.side span { flex: none; opacity: 0; transition: opacity .25s; }
 .nav-name.full .side { width: var(--w); }
+.nav-name.full .side span { opacity: 1; transition: opacity .45s .4s; }
 .nav nav { display: flex; gap: 28px; align-self: stretch; min-width: 0; overflow: auto hidden; scrollbar-width: none; }
 .nav nav a { flex: none; display: flex; align-items: center; border-block: 3px solid transparent; }
 .nav nav a:hover { color: var(--blue-ink); }
