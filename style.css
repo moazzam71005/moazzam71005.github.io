@@ -174,6 +174,7 @@ summary:hover h3 { color: var(--blue-ink); }
 .roles > li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--s4); padding-block: var(--s3); border-bottom: 1px solid var(--rule); }
 .roles .when { color: var(--ink-2); line-height: 1.6; }
 .roles div > p, .roles div > ul { max-width: 44em; margin-top: 4px; color: var(--ink-2); }
+.roles div > .rank { margin-top: 2px; font: 400 17px/1.4 var(--hand); color: var(--blue-ink); }
 .roles li li { margin-top: 10px; padding-left: var(--s2); border-left: 3px solid var(--rule); }
 .roles li b { color: var(--ink); font-weight: 600; }
 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); margin-top: var(--s5); }
