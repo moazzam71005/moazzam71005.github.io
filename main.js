@@ -27,6 +27,32 @@ const press = (group, on) => group.forEach((b) => b.setAttribute("aria-pressed",
   mark();
 }
 
+/* ---------- name: Muhammad and Imran slide out from behind Moazzam, then back ---------- */
+{
+  const name = $(".nav-name"), wide = matchMedia("(min-width: 1000px)");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let timer;
+  const size = () => $$(".side", name).forEach((s) => s.style.setProperty("--w", s.firstElementChild.getBoundingClientRect().width + "px"));
+  const show = (hold = 5000) => {
+    if (!wide.matches) return;
+    size();
+    name.classList.add("full");
+    clearTimeout(timer);
+    if (!still.matches && hold) timer = setTimeout(() => name.classList.remove("full"), hold);
+  };
+  document.fonts.ready.then(() => { timer = setTimeout(show, still.matches ? 0 : 1800); });
+  name.addEventListener("pointerenter", () => show(0));
+  name.addEventListener("pointerleave", () => show(1200));
+  name.addEventListener("focus", () => show());
+  wide.addEventListener("change", () => (wide.matches ? show() : name.classList.remove("full")));
+  // Play it again when the reader comes back to the top.
+  let away = false;
+  addEventListener("scroll", () => {
+    if (scrollY > innerHeight) away = true;
+    else if (away && scrollY < 80) { away = false; show(); }
+  }, { passive: true });
+}
+
 /* ---------- reader guide; a link ending in ?for=hiring opens that view ---------- */
 {
   const btns = $$("#who button");

@@ -59,10 +59,12 @@ section { padding-block: var(--s6); }
 .tint::after, .guide::after { top: auto; bottom: -21px; scale: 1 -1; }
 section:not(.guide, .contact) h2::after { content: ""; display: block; width: 120px; height: 11px; margin-top: 8px; background: url(assets/stroke.svg) 0 0 / 100% 100%; }
 section[id] > .wrap { position: relative; }
-#research > .wrap::before, #projects > .wrap::before, #experience > .wrap::before, #gallery > .wrap::before, #unsupervised > .wrap::before { content: ""; position: absolute; right: 0; top: -10px; width: 188px; height: 134px; background: var(--sketch) right top / contain no-repeat; rotate: 3deg; pointer-events: none; }
+#research > .wrap::before, #projects > .wrap::before, #experience > .wrap::before, #education > .wrap::before, #gallery > .wrap::before, #unsupervised > .wrap::before { content: ""; position: absolute; right: 0; top: -10px; width: 188px; height: 134px; background: var(--sketch) right top / contain no-repeat; rotate: 3deg; pointer-events: none; }
 #research { --sketch: url(assets/sketch-net.svg); }
 #projects { --sketch: url(assets/sketch-idea.svg); }
 #experience { --sketch: url(assets/sketch-path.svg); }
+#education { --sketch: url(assets/sketch-cap.svg); }
+#experience + #education { padding-top: 0; }
 #gallery { --sketch: url(assets/sketch-camera.svg); }
 section#gallery > .wrap::before { top: -34px; }
 #unsupervised { --sketch: url(assets/sketch-ball.svg); }
@@ -80,7 +82,11 @@ figcaption { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
 .nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); }
 .nav .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 60px; }
 .nav a { text-decoration: none; font-size: 16px; }
-.nav-name { font-weight: 700; }
+.nav-name { flex: none; display: flex; font-weight: 700; white-space: nowrap; }
+.side { display: flex; width: 0; overflow: hidden; transition: width .8s cubic-bezier(.4, 0, .2, 1); }
+.side:last-child { justify-content: flex-end; }
+.side span { flex: none; }
+.nav-name.full .side { width: var(--w); }
 .nav nav { display: flex; gap: 28px; align-self: stretch; min-width: 0; overflow: auto hidden; scrollbar-width: none; }
 .nav nav a { flex: none; display: flex; align-items: center; border-block: 3px solid transparent; }
 .nav nav a:hover { color: var(--blue-ink); }
